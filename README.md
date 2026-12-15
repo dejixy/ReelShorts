@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reelverse (working name)
 
-## Getting Started
+A mobile-first website for watching short vertical drama series (60 to 90 second episodes).
+Built with Next.js 16 (App Router) and Tailwind CSS. Deploys to Vercel with zero config.
 
-First, run the development server:
+## What's here
+
+- **Home** (`/`): featured series, continue watching (saved in the browser), all series.
+- **Series page** (`/series/[slug]`): synopsis and episode list, with free and premium badges.
+- **Watch page** (`/watch/[slug]/[ep]`): full-screen 9:16 player. Tap to pause, swipe up or down
+  (or arrow keys, or scroll) to change episode, auto-advance to the next episode after 5 seconds,
+  and a premium gate for locked episodes.
+- **Events** (`POST /api/events`): logs `episode_start`, `episode_progress_50`, `episode_complete`,
+  `next_episode_click` and `locked_episode_view`, with `utm_source` from social links. On Vercel,
+  read them in the project's Logs tab by searching `[event]`.
+
+Episodes without video play a simulated placeholder so the whole flow can be tested today.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding episodes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything lives in `src/lib/catalog.ts`. Each episode has a `video` field:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```ts
+video: { kind: "url", src: "/videos/lagos-vows/ep01.mp4" }          // file in /public (free on Vercel)
+video: { kind: "url", src: "https://pub-xxxx.r2.dev/lagos-vows/ep01.mp4" } // Cloudflare R2 (free tier)
+video: { kind: "stream", uid: "<cloudflare stream video id>" }        // Cloudflare Stream (paid)
+video: { kind: "placeholder" }                                      // simulated playback
+```
 
-## Learn More
+Encode vertical MP4s at 1080x1920 (or 720x1280 to save space), H.264 + AAC, with
+`-movflags +faststart` so they start quickly:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+ffmpeg -i in.mp4 -vf scale=720:1280 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 128k -movflags +faststart ep01.mp4
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Hosting on a $0 budget
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Need | Free option | Limit to watch |
+| --- | --- | --- |
+| Website | Vercel Hobby | Non-commercial use only, so move to Pro before charging money |
+| Video files | `public/videos` in this repo, served by Vercel | 100 GB of bandwidth per month on Hobby; keep files small |
+| Video files (more room) | Cloudflare R2 public bucket | 10 GB storage free per month, no egress fees |
+| Domain | `*.vercel.app` subdomain | Custom domain costs money |
 
-## Deploy on Vercel
+Cloudflare Stream has no free tier ($5 per 1,000 minutes stored plus $1 per 1,000 minutes
+watched), so leave it for later. To use it, set `NEXT_PUBLIC_CF_STREAM_CUSTOMER_CODE` in Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitHub.
+2. On vercel.com, choose **Add New → Project**, import the repo, keep the defaults, and deploy.
+3. Share links like `https://<project>.vercel.app/watch/lagos-vows/1?utm_source=tiktok` from social posts.
