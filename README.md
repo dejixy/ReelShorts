@@ -1,4 +1,4 @@
-# Reelverse (working name)
+# ReelShorts (working name)
 
 A mobile-first website for watching short vertical drama series (60 to 90 second episodes).
 Built with Next.js 16 (App Router) and Tailwind CSS. Deploys to Vercel with zero config.
