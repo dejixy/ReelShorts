@@ -1,5 +1,5 @@
 // Receives playback events from the player and logs them.
-// On Vercel these show up under the project's Logs tab, filterable by "[event]".
+// On Cloudflare these show up under the Worker's Observability > Logs, searchable by "[event]".
 export async function POST(request: Request) {
   try {
     const data = await request.json();

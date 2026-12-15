@@ -2,7 +2,7 @@
 
 // Minimal event tracking for the pilot's key question:
 // do viewers finish episode 1 and come back for episode 2?
-// Events go to /api/events, which logs them (visible in Vercel logs).
+// Events go to /api/events, which logs them (visible in Workers Logs).
 // Swap for PostHog, Plausible or Vercel Analytics custom events later.
 
 export type TrackEvent =
