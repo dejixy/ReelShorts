@@ -13,15 +13,14 @@ export const NAV = [
   { href: "/my-list", label: "Saved" },
 ];
 
-// Wordmark: "REEL" in bone white, "SHORTS" on a crimson tag.
+// Wordmark: "Reel" upright, "Shorts" in italic, closed by a crimson full stop.
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
-  const text = size === "lg" ? "text-3xl" : "text-[1.3rem]";
+  const text = size === "lg" ? "text-4xl" : "text-[1.65rem]";
   return (
-    <Link href="/" className={`flex items-center font-display font-black uppercase leading-none tracking-tight ${text}`} aria-label={SITE_NAME}>
+    <Link href="/" className={`t-display flex items-baseline leading-none ${text}`} aria-label={SITE_NAME}>
       <span>Reel</span>
-      <span className="ml-1 inline-block rounded-[2px] bg-accent px-1.5 pb-0.5 pt-0.5 text-white">
-        Shorts
-      </span>
+      <span className="t-hook leading-none">Shorts</span>
+      <span className="ml-[0.08em] inline-block h-[0.18em] w-[0.18em] bg-accent" aria-hidden />
     </Link>
   );
 }
@@ -56,7 +55,7 @@ export function SiteHeader() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${
+                className={`rounded-box px-3 py-1.5 text-sm font-medium transition ${
                   active ? "bg-cream text-background" : "text-cream/70 hover:text-cream"
                 }`}
               >
@@ -66,7 +65,7 @@ export function SiteHeader() {
           })}
         </nav>
         <form
-          className="ml-auto hidden w-72 items-center gap-2 rounded-full border border-white/10 bg-surface px-4 py-2 text-sm md:flex"
+          className="ml-auto hidden h-10 w-72 items-center gap-2 rounded-box border border-white/12 bg-surface px-3.5 text-sm focus-within:border-white/40 md:flex"
           onSubmit={(e) => {
             e.preventDefault();
             router.push(`/browse${q ? `?q=${encodeURIComponent(q)}` : ""}`);

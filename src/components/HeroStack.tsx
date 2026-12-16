@@ -49,7 +49,7 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-[28px]">
+      <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-box">
         {/* adire ground + the active series' colour bleeding in */}
         {s.poster && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -121,15 +121,15 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
 
           {/* Details */}
           <div key={s.slug} className="animate-rise text-center md:order-1 md:text-left">
-            <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cream/70 md:justify-start">
+            <p className="t-label flex items-center justify-center gap-2 text-cream/70 md:justify-start">
               <span className="animate-live h-1.5 w-1.5 rounded-full bg-accent" />
               Tonight&apos;s pick
               {rank && <span className="text-accent">· #{rank} on The Chart</span>}
             </p>
-            <h1 className="mt-3 font-display text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">
+            <h1 className="t-display mt-4 text-5xl md:text-7xl">
               {s.title}
             </h1>
-            <blockquote className="mx-auto mt-3 max-w-md font-serif text-xl italic leading-snug text-cream md:mx-0 md:text-2xl">
+            <blockquote className="t-hook mx-auto mt-4 max-w-md text-xl text-cream md:mx-0 md:text-2xl">
               {s.hook}
             </blockquote>
             <p className="mx-auto mt-3 hidden max-w-md text-sm text-cream/65 md:mx-0 md:block">{s.tagline}</p>
@@ -148,7 +148,7 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
               <button onClick={() => advance(-1)} aria-label="Previous pick" className="rounded-full border border-white/15 p-2 hover:bg-white/10">
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="font-display text-sm font-bold tabular-nums text-cream/60">
+              <span className="t-label tabular-nums text-cream/60">
                 {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
               </span>
               <button onClick={() => advance(1)} aria-label="Next pick" className="rounded-full border border-white/15 p-2 hover:bg-white/10">

@@ -25,7 +25,6 @@ export type Episode = {
 };
 
 export type Motif = "ring" | "crown" | "rose" | "flame" | "moon" | "key" | "heart" | "mask" | "star";
-export type TitleFont = "serif" | "script" | "condensed" | "royal";
 
 export type Series = {
   slug: string;
@@ -42,7 +41,6 @@ export type Series = {
   // Generated poster styling until real artwork exists
   palette: [string, string];
   motif: Motif;
-  font: TitleFont;
   // Optional real poster image (9:16), e.g. /posters/bride-price.jpg
   poster?: string;
   // CSS object-position for the photo, e.g. "50% 20%" to keep faces in frame
@@ -105,7 +103,6 @@ const series: Series[] = [
     tags: ["owambe", "lagos", "enemiestolovers", "weddingplanner"],
     palette: ["#193829", "#836d32"],
     motif: "ring",
-    font: "serif",
     views: 2_400_000,
     releasedAt: "2026-12-15",
     original: true,
@@ -135,7 +132,6 @@ const series: Series[] = [
     tags: ["slowburn", "classdivide", "hiddenidentity"],
     palette: ["#11151e", "#307d74"],
     motif: "key",
-    font: "condensed",
     views: 1_850_000,
     releasedAt: "2026-12-10",
     trending: true,
@@ -154,7 +150,6 @@ const series: Series[] = [
     tags: ["polygamy", "karmapayback", "strongwomen"],
     palette: ["#301743", "#83325a"],
     motif: "mask",
-    font: "serif",
     views: 3_100_000,
     releasedAt: "2026-11-20",
     original: true,
@@ -173,7 +168,6 @@ const series: Series[] = [
     tags: ["fakedating", "grumpysunshine", "contractlovers"],
     palette: ["#592b2b", "#8b702a"],
     motif: "heart",
-    font: "script",
     views: 4_600_000,
     releasedAt: "2026-10-30",
     recommended: true,
@@ -191,7 +185,6 @@ const series: Series[] = [
     tags: ["karmapayback", "allTooLate", "comeback"],
     palette: ["#161514", "#8a522b"],
     motif: "flame",
-    font: "condensed",
     views: 2_950_000,
     releasedAt: "2026-11-05",
     trending: true,
@@ -208,7 +201,6 @@ const series: Series[] = [
     tags: ["royalromance", "neighbours", "arrangedmarriage"],
     palette: ["#212036", "#442d88"],
     motif: "crown",
-    font: "royal",
     views: 980_000,
     releasedAt: "2026-12-12",
     original: true,
@@ -227,7 +219,6 @@ const series: Series[] = [
     tags: ["firstlove", "lovetriangle", "diaspora"],
     palette: ["#1f253b", "#2c568a"],
     motif: "moon",
-    font: "script",
     views: 1_320_000,
     releasedAt: "2026-12-08",
     recommended: true,
@@ -245,7 +236,6 @@ const series: Series[] = [
     tags: ["ragstoriches", "widow", "business"],
     palette: ["#2c1c10", "#89732c"],
     motif: "star",
-    font: "royal",
     views: 2_210_000,
     releasedAt: "2026-11-12",
     episodes: placeholderEpisodes(12),
@@ -261,7 +251,6 @@ const series: Series[] = [
     tags: ["mystery", "framed", "enemiestolovers"],
     palette: ["#05070f", "#853030"],
     motif: "key",
-    font: "condensed",
     views: 760_000,
     releasedAt: "2026-12-14",
     original: true,
@@ -279,7 +268,6 @@ const series: Series[] = [
     tags: ["marriageofconvenience", "rivals", "slowburn"],
     palette: ["#321134", "#85305d"],
     motif: "rose",
-    font: "serif",
     views: 1_640_000,
     releasedAt: "2026-11-28",
     trending: true,
@@ -297,7 +285,6 @@ const series: Series[] = [
     tags: ["twins", "identityswap", "mystery"],
     palette: ["#12262e", "#307a85"],
     motif: "mask",
-    font: "serif",
     views: 1_090_000,
     releasedAt: "2026-12-05",
     recommended: true,
@@ -314,7 +301,6 @@ const series: Series[] = [
     tags: ["romcom", "lagoslife", "opposites"],
     palette: ["#1d3a28", "#648233"],
     motif: "heart",
-    font: "script",
     views: 540_000,
     releasedAt: "2026-12-13",
     episodes: placeholderEpisodes(8),
@@ -331,7 +317,6 @@ const series: Series[] = [
     tags: ["rejectedmate", "alpha", "fatedmates", "shifter"],
     palette: ["#14212b", "#5f7a8f"],
     motif: "moon",
-    font: "royal",
     views: 5_200_000,
     releasedAt: "2026-11-30",
     trending: true,
@@ -349,7 +334,6 @@ const series: Series[] = [
     tags: ["vampire", "contractlovers", "darkromance", "immortal"],
     palette: ["#2a0e15", "#7a2433"],
     motif: "rose",
-    font: "serif",
     views: 3_800_000,
     releasedAt: "2026-12-09",
     original: true,
@@ -367,7 +351,6 @@ const series: Series[] = [
     tags: ["dragons", "chosenone", "empire", "slowburn"],
     palette: ["#16211c", "#58705f"],
     motif: "flame",
-    font: "royal",
     views: 2_700_000,
     releasedAt: "2026-12-11",
     recommended: true,
@@ -385,7 +368,6 @@ const series: Series[] = [
     tags: ["system", "levelup", "dungeon", "karmapayback"],
     palette: ["#12151b", "#59627a"],
     motif: "star",
-    font: "condensed",
     views: 4_100_000,
     releasedAt: "2026-11-24",
     trending: true,
@@ -403,7 +385,6 @@ const series: Series[] = [
     tags: ["secondlife", "betrayal", "karmapayback", "coldCEO"],
     palette: ["#131a26", "#5d6f8a"],
     motif: "heart",
-    font: "serif",
     views: 4_900_000,
     releasedAt: "2026-12-14",
     original: true,
@@ -423,7 +404,6 @@ const series: Series[] = [
     tags: ["mafia", "arrangedmarriage", "darkromance", "hiddenidentity"],
     palette: ["#141414", "#5c1f29"],
     motif: "mask",
-    font: "condensed",
     views: 3_300_000,
     releasedAt: "2026-12-02",
     recommended: true,

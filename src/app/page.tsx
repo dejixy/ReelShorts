@@ -42,7 +42,7 @@ export default function Home() {
       <section className="mx-auto mt-12 max-w-7xl px-4 md:px-8">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="font-display text-[1.6rem] font-bold leading-none tracking-tight md:text-[2.1rem]">The Chart</h2>
+            <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">The Chart</h2>
             <p className="mt-1 text-xs text-cream/50 md:text-sm">Today&apos;s most watched, and who&apos;s climbing</p>
           </div>
           <Link href="/chart" className="flex items-center text-xs font-semibold text-accent hover:underline md:text-sm">

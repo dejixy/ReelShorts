@@ -35,7 +35,7 @@ export function EpisodeGrid({
             href={`/watch/${slug}/${e.number}`}
             onClick={onPick}
             title={e.title}
-            className={`relative grid aspect-square place-items-center rounded-lg text-base font-bold transition ${
+            className={`relative grid aspect-square place-items-center rounded-box t-display text-lg transition ${
               isHere
                 ? "bg-accent text-white"
                 : watched.has(e.number)

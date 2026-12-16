@@ -34,7 +34,7 @@ export function MyListButton({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center justify-center gap-2 rounded-full border-2 border-cream/25 px-5 py-3 font-bold transition hover:border-cream/60 ${className}`}
+      className={`btn btn-ghost ${className}`}
     >
       {iconEl}
       {inList ? "Saved" : "Save"}

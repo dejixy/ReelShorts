@@ -14,7 +14,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
   const nextUp = p ? (watched.has(p.episode) ? p.episode + 1 : p.episode) : 1;
 
   return (
-    <ol className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl bg-surface/60 ring-1 ring-white/5">
+    <ol className="divide-y divide-white/[0.06] overflow-hidden rounded-box bg-surface/60 ring-1 ring-white/5">
       {episodes.map((e) => {
         const isNext = e.number === nextUp;
         const seen = watched.has(e.number);
@@ -25,7 +25,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
               className={`group flex items-center gap-4 px-4 py-4 transition md:px-6 ${isNext ? "bg-accent/[0.08]" : "hover:bg-white/[0.04]"}`}
             >
               <span
-                className={`w-9 shrink-0 text-center font-display text-3xl font-black leading-none ${
+                className={`w-9 shrink-0 text-center t-display text-3xl tabular-nums ${
                   isNext ? "text-accent" : seen ? "text-cream/25" : "text-cream/60"
                 }`}
               >
@@ -35,7 +35,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
                 <div className="flex items-center gap-2">
                   <h3 className={`truncate font-bold ${seen ? "text-cream/50" : ""}`}>{e.title}</h3>
                   {isNext && (
-                    <span className="shrink-0 rounded-sm bg-accent px-1.5 font-display text-[11px] font-black uppercase leading-5 text-white">
+                    <span className="badge shrink-0">
                       {p ? "Up next" : "Start here"}
                     </span>
                   )}

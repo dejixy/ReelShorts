@@ -14,12 +14,12 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
           <Logo size="lg" />
-          <p className="mt-4 max-w-xs font-serif text-lg italic leading-snug text-cream/70">
+          <p className="t-hook mt-4 max-w-xs text-lg text-cream/70">
             Drama that fits between stops. Every episode under 90 seconds, every ending a reason to stay.
           </p>
         </div>
         <div>
-          <h3 className="font-display text-sm font-black uppercase tracking-[0.2em] text-accent">Watch</h3>
+          <h3 className="t-label text-cream/50">Watch</h3>
           <ul className="mt-3 space-y-2 text-sm text-cream/60">
             {NAV.map((n) => (
               <li key={n.href}><Link href={n.href} className="hover:text-cream">{n.label}</Link></li>
@@ -27,7 +27,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="font-display text-sm font-black uppercase tracking-[0.2em] text-accent">Moods</h3>
+          <h3 className="t-label text-cream/50">Moods</h3>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-cream/60">
             {GENRES.map((g) => (
               <li key={g}><Link href={`/browse/${genreSlug(g)}`} className="hover:text-cream">{g}</Link></li>

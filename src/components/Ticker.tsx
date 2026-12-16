@@ -16,9 +16,9 @@ export function Ticker({ items }: { items: TickerItem[] }) {
           key={i}
           href={it.href}
           tabIndex={hidden ? -1 : 0}
-          className="flex shrink-0 items-center gap-2.5 px-6 text-[13px] font-medium tracking-wide text-cream/70 hover:text-cream"
+          className="flex shrink-0 items-center gap-2.5 px-6 text-[13px] font-medium text-cream/70 hover:text-cream"
         >
-          <span className="rounded-sm bg-accent px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-white">{it.label}</span>
+          <span className="badge">{it.label}</span>
           <span>{it.text}</span>
           <span className="pl-6 text-cream/20">/</span>
         </Link>

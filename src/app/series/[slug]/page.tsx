@@ -31,16 +31,16 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   return (
     <main className="pb-6">
       <section className="relative mx-auto max-w-6xl md:px-8 md:pt-6">
-        <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-[28px]">
+        <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-box">
           <div className="adire absolute inset-0 opacity-[0.04]" />
           <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 15% 30%, ${s.palette[0]}aa 0%, transparent 60%)` }} />
 
           <div className="relative grid gap-6 px-5 py-8 md:grid-cols-[240px_1fr] md:gap-12 md:p-12">
             <Poster series={s} size="lg" className="mx-auto w-40 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 md:w-full" />
             <div className="text-center md:text-left">
-              {s.original && <p className="font-display text-sm font-black uppercase tracking-[0.25em] text-accent">ReelShorts Original</p>}
-              <h1 className="mt-2 font-display text-5xl font-black leading-[0.9] tracking-tight md:text-6xl">{s.title}</h1>
-              <blockquote className="mt-4 font-serif text-xl italic leading-snug text-cream md:text-2xl">{s.hook}</blockquote>
+              {s.original && <p className="t-label text-gold">ReelShorts Original</p>}
+              <h1 className="t-display mt-3 text-5xl md:text-6xl">{s.title}</h1>
+              <blockquote className="t-hook mt-4 text-xl text-cream md:text-2xl">{s.hook}</blockquote>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-cream/60 md:justify-start">
                 {rank && <span className="font-bold text-accent">#{rank} on The Chart</span>}
                 <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)} views</span>
@@ -54,7 +54,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
               <p className="mt-6 text-sm leading-relaxed text-cream/70">{s.synopsis}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-1.5 md:justify-start">
                 {s.genres.map((g) => (
-                  <span key={g} className="rounded-sm border-2 border-cream/20 px-2 py-0.5 font-display text-sm font-extrabold uppercase tracking-wide text-cream/80">{g}</span>
+                  <span key={g} className="tag">{g}</span>
                 ))}
                 {s.tags.map((t) => (
                   <span key={t} className="px-1 py-0.5 text-xs text-cream/45">#{t}</span>
@@ -67,7 +67,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
 
       <section className="mx-auto mt-10 max-w-4xl px-4 md:px-8">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="font-display text-[1.6rem] font-bold leading-none md:text-[2.1rem]">Episodes</h2>
+          <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">Episodes</h2>
           <span className="text-xs text-cream/50">{freeCount} free · locked ones unlock soon</span>
         </div>
         <EpisodeList slug={s.slug} episodes={s.episodes.map(({ number, title, synopsis, durationSec, free }) => ({ number, title, synopsis, durationSec, free }))} />

@@ -24,7 +24,7 @@ export function ScrollRow({
     <section className="group/row relative mt-10 first:mt-4">
       <div className="mx-auto flex max-w-7xl items-end justify-between px-4 md:px-8">
         <div>
-          <h2 className="font-display text-[1.6rem] font-bold leading-none tracking-tight md:text-[2.1rem]">{title}</h2>
+          <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">{title}</h2>
           {kicker && <p className="mt-1 text-xs text-cream/50 md:text-sm">{kicker}</p>}
         </div>
         {moreHref && (

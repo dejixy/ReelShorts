@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Cinzel, Playfair_Display_SC, Familjen_Grotesk, Great_Vibes, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, Familjen_Grotesk } from "next/font/google";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Ticker } from "@/components/Ticker";
@@ -8,14 +8,14 @@ import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-// UI text and headlines
+// The two ReelShorts typefaces. See the type system notes in globals.css.
 const body = Familjen_Grotesk({ variable: "--font-body", subsets: ["latin"] });
-const display = Playfair_Display_SC({ variable: "--font-display", subsets: ["latin"], weight: ["700", "900"] });
-// Poster title fonts
-const serif = Playfair_Display({ variable: "--font-serif", subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"] });
-const script = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400" });
-const condensed = Bebas_Neue({ variable: "--font-condensed", subsets: ["latin"], weight: "400" });
-const royal = Cinzel({ variable: "--font-royal", subsets: ["latin"], weight: ["700", "900"] });
+const display = Bodoni_Moda({
+  variable: "--font-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+});
 
 export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${serif.variable} ${script.variable} ${condensed.variable} ${royal.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader />

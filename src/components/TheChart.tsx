@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp } from "./icons";
 
 function Move({ m }: { m?: number }) {
   if (m === undefined)
-    return <span className="rounded-sm bg-hot px-1 font-display text-[10px] font-black uppercase leading-4 text-white">New</span>;
+    return <span className="badge">New</span>;
   if (m === 0) return <span className="text-xs font-bold text-cream/40">—</span>;
   return m > 0 ? (
     <span className="flex items-center text-xs font-bold text-emerald-400"><ArrowUp />{m}</span>
@@ -22,13 +22,13 @@ export function TheChart({ items, compact = false }: { items: Series[]; compact?
         <li key={s.slug} className="border-b border-white/[0.07]">
           <Link href={`/series/${s.slug}`} className="group flex items-center gap-4 py-3">
             <div className="flex w-10 shrink-0 flex-col items-center">
-              <span className={`font-display text-4xl font-black leading-none ${i < 3 ? "text-accent" : "text-cream"}`}>{i + 1}</span>
+              <span className={`t-display text-4xl tabular-nums ${i < 3 ? "text-accent" : "text-cream"}`}>{i + 1}</span>
               <Move m={s.chartMove} />
             </div>
             <Poster series={s} size="sm" bare className="w-12 shrink-0 md:w-14" />
             <div className="min-w-0 flex-1">
-              <h3 className="truncate font-bold group-hover:underline">{s.title}</h3>
-              <p className="truncate font-serif text-sm italic text-cream/55">{s.hook}</p>
+              <h3 className="t-display truncate text-lg group-hover:underline">{s.title}</h3>
+              <p className="t-hook truncate text-sm text-cream/55">{s.hook}</p>
               <p className="mt-0.5 text-[11px] text-cream/40">
                 {s.genres.slice(0, 2).join(" / ")} · {formatViews(s.views)} views
               </p>

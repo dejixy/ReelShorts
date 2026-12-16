@@ -267,10 +267,10 @@ export function Player({
               />
               {!locked && (
                 <div className="absolute inset-x-0 top-[20%] px-8 text-center">
-                  <p className="font-display text-sm font-black uppercase tracking-[0.3em] text-accent">
+                  <p className="t-label text-accent">
                     Episode {episode.number}
                   </p>
-                  <p className="mt-2 font-display text-[clamp(2rem,9vw,3rem)] font-black leading-[0.95] break-words text-balance">{episode.title}</p>
+                  <p className="t-display mt-3 break-words text-[clamp(2.25rem,10vw,3.25rem)]">{episode.title}</p>
                   <p className="mt-4 text-xs text-cream/50">Video coming soon. Playback is simulated.</p>
                 </div>
               )}
@@ -302,7 +302,7 @@ export function Player({
             <ChevronLeft />
           </Link>
           <div className="min-w-0">
-            <div className="truncate font-display text-lg font-black uppercase leading-none">{seriesTitle}</div>
+            <div className="t-display truncate text-lg">{seriesTitle}</div>
             <div className="text-xs text-white/60">
               Episode {episode.number} of {totalEpisodes}
             </div>
@@ -323,7 +323,7 @@ export function Player({
         {needsTap && muted && !isPlaceholder && (
           <button
             onClick={() => setMutedBoth(false)}
-            className="absolute left-1/2 top-20 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-sm font-bold text-black"
+            className="absolute left-1/2 top-20 -translate-x-1/2 rounded-box bg-white px-4 py-2 text-sm font-semibold text-black"
           >
             🔇 Tap for sound
           </button>
@@ -389,13 +389,13 @@ export function Player({
               <>
                 {episode.cliffhanger && (
                   <>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-cream/50">Episode {episode.number} ended on</p>
-                    <p className="max-w-xs font-serif text-2xl italic leading-snug text-cream">{episode.cliffhanger}</p>
+                    <p className="t-label text-cream/50">Episode {episode.number} ended on</p>
+                    <p className="t-hook max-w-xs text-2xl text-cream">{episode.cliffhanger}</p>
                     <div className="my-2 h-px w-16 bg-cream/20" />
                   </>
                 )}
-                <p className="text-xs font-semibold uppercase tracking-widest text-cream/50">Up next in {countdown}</p>
-                <p className="font-display text-4xl font-black uppercase leading-none">
+                <p className="t-label text-cream/50">Up next in {countdown}</p>
+                <p className="t-display text-4xl">
                   Ep {next.number}: {next.title}
                 </p>
                 <button
@@ -403,7 +403,7 @@ export function Player({
                     track("next_episode_click", { ...epProps, via: "button" });
                     goTo(next.number);
                   }}
-                  className="rounded-full bg-accent px-8 py-3 font-bold text-white shadow-[0_10px_30px_-10px_rgba(200,33,61,0.9)]"
+                  className="btn btn-primary px-8"
                 >
                   ▶ Play now
                 </button>
@@ -413,9 +413,9 @@ export function Player({
               </>
             ) : (
               <>
-                <p className="text-2xl font-black">You finished {seriesTitle}</p>
+                <p className="t-display text-3xl">You finished {seriesTitle}</p>
                 <p className="text-white/60">New series drop soon.</p>
-                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-white shadow-[0_10px_30px_-10px_rgba(200,33,61,0.9)]">
+                <Link href="/" className="btn btn-primary px-8">
                   Browse more
                 </Link>
               </>
@@ -427,7 +427,7 @@ export function Player({
         {locked && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/60 p-8 text-center backdrop-blur-md">
             <span className="text-4xl">🔒</span>
-            <p className="text-2xl font-black">Ep {episode.number}: {episode.title}</p>
+            <p className="t-display text-3xl">Ep {episode.number}: {episode.title}</p>
             <p className="max-w-xs text-white/70">
               This is a premium episode. Unlocking is coming soon, so stay tuned for how the story ends.
             </p>
@@ -442,12 +442,12 @@ export function Player({
         {sheet && (
           <div className="absolute inset-0 z-30 flex items-end bg-black/60" onClick={() => setSheet(false)}>
             <div
-              className="animate-sheet max-h-[70%] w-full overflow-y-auto rounded-t-2xl bg-zinc-900 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+              className="animate-sheet max-h-[70%] w-full overflow-y-auto rounded-t-box bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20" />
               <div className="mb-4 flex items-baseline justify-between">
-                <h2 className="text-lg font-bold">{seriesTitle}</h2>
+                <h2 className="t-display text-xl">{seriesTitle}</h2>
                 <span className="text-xs text-white/50">{totalEpisodes} episodes</span>
               </div>
               <EpisodeGrid slug={seriesSlug} episodes={episodes} current={episode.number} onPick={() => setSheet(false)} compact />

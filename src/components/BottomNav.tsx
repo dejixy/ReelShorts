@@ -53,11 +53,11 @@ export function BottomNav() {
         <div className="flex flex-1 justify-center">
           <Link
             href={next.href}
-            className="-mt-5 flex h-16 w-16 flex-col items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_-6px_rgba(200,33,61,0.9)] ring-4 ring-background transition active:scale-95"
+            className="-mt-5 flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-box bg-accent text-white shadow-[0_8px_30px_-6px_rgba(200,33,61,0.9)] ring-4 ring-background transition active:scale-95"
             aria-label={`Play ${next.label}`}
           >
             <PlayIcon className="ml-0.5 h-6 w-6" />
-            <span className="font-display text-xs font-black uppercase leading-none">{next.label}</span>
+            <span className="text-[10px] font-bold uppercase leading-none tracking-[0.1em]">{next.label}</span>
           </Link>
         </div>
         {RIGHT.map(item)}
