@@ -53,8 +53,9 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
         {/* adire ground + the active series' colour bleeding in */}
         {s.poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={s.slug} src={s.poster} alt="" className="animate-rise absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl" />
+          <img key={s.slug} src={s.poster} alt="" className="animate-rise absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-3xl" />
         )}
+        <div className="absolute inset-0 bg-[#17154a]/80" />
         <div className="adire absolute inset-0 opacity-[0.04]" />
         <div
           className="absolute inset-0 transition-[background] duration-700"

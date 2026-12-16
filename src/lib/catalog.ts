@@ -93,6 +93,7 @@ function placeholderEpisodes(count: number, freeCount = 6): Episode[] {
 const series: Series[] = [
   {
     slug: "bride-price",
+    poster: "/posters/bride-price.jpg",
     title: "Bride Price",
     tagline: "Jilted at her own introduction. Hired to plan his wedding. Ready to take it all back.",
     hook: "“Oh, and the company is mine too.”",
@@ -122,6 +123,7 @@ const series: Series[] = [
   },
   {
     slug: "the-billionaires-driver",
+    poster: "/posters/the-billionaires-driver.jpg",
     title: "The Billionaire's Driver",
     tagline: "He drives her every day. She has no idea who he really is.",
     hook: "“Your father knew my name once. He’ll remember it soon.”",
@@ -140,6 +142,7 @@ const series: Series[] = [
   },
   {
     slug: "second-wife",
+    poster: "/posters/second-wife.jpg",
     title: "Second Wife",
     tagline: "The new wife moved in. The first wife moved her pieces.",
     hook: "“She’s not my rival. She’s my weapon.”",
@@ -158,6 +161,7 @@ const series: Series[] = [
   },
   {
     slug: "the-ceos-fake-fiancee",
+    poster: "/posters/the-ceos-fake-fiancee.jpg",
     title: "The CEO's Fake Fiancée",
     tagline: "Six months. One contract. Absolutely no feelings.",
     hook: "“Rule number one: you don’t fall in love with me.”",
@@ -175,6 +179,7 @@ const series: Series[] = [
   },
   {
     slug: "return-of-the-disowned-son",
+    poster: "/posters/return-of-the-disowned-son.jpg",
     title: "Return of the Disowned Son",
     tagline: "They threw him out with nothing. He came back owning the building.",
     hook: "“You sold the house to the wrong buyer, Father.”",
@@ -192,6 +197,7 @@ const series: Series[] = [
   },
   {
     slug: "the-prince-next-door",
+    poster: "/posters/the-prince-next-door.jpg",
     title: "The Prince Next Door",
     tagline: "Her noisy new neighbour is heir to a throne. He forgot to mention it.",
     hook: "“Abeg, which kind musician has bodyguards?”",
@@ -209,6 +215,7 @@ const series: Series[] = [
   },
   {
     slug: "ten-years-too-late",
+    poster: "/posters/ten-years-too-late.jpg",
     title: "Ten Years Too Late",
     tagline: "He left for London and promised to come back. He did, on her wedding day.",
     hook: "“I wrote to you every week. She burned every letter.”",
@@ -226,6 +233,7 @@ const series: Series[] = [
   },
   {
     slug: "queen-of-the-market",
+    poster: "/posters/queen-of-the-market.jpg",
     title: "Queen of the Market",
     tagline: "From one tray of akara to the richest woman in Balogun.",
     hook: "“Write their names down. All of them.”",
@@ -242,6 +250,7 @@ const series: Series[] = [
   },
   {
     slug: "midnight-in-abuja",
+    poster: "/posters/midnight-in-abuja.jpg",
     title: "Midnight in Abuja",
     tagline: "One wrong hotel room. One dead senator. One night to clear her name.",
     hook: "“If I killed him, why is my key card still in his pocket?”",
@@ -258,6 +267,7 @@ const series: Series[] = [
   },
   {
     slug: "married-to-my-rivals-brother",
+    poster: "/posters/married-to-my-rivals-brother.jpg",
     title: "Married to My Rival's Brother",
     tagline: "The fastest way to ruin her? Become her sister-in-law.",
     hook: "“Welcome to the family, sister.”",
@@ -275,6 +285,7 @@ const series: Series[] = [
   },
   {
     slug: "the-twin-who-stayed",
+    poster: "/posters/the-twin-who-stayed.jpg",
     title: "The Twin Who Stayed",
     tagline: "Her sister vanished. She took her place. Nobody noticed, except him.",
     hook: "“You’re not my wife. So where is she?”",
@@ -292,6 +303,7 @@ const series: Series[] = [
   },
   {
     slug: "landlords-daughter",
+    poster: "/posters/landlords-daughter.jpg",
     title: "The Landlord's Daughter",
     tagline: "He's three months behind on rent. She's the one sent to collect.",
     hook: "“Daddy said evict you. He didn’t say today.”",

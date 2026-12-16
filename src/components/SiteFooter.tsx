@@ -37,7 +37,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-cream/35 md:px-8">
         <span>© {new Date().getFullYear()} ReelShorts. Made in Lagos.</span>
-        <span>Test build. Series, views and charts are sample data.</span>
+        <span>Test build. Series, views and charts are sample data. <a href="/credits" className="underline hover:text-cream">Photo credits</a></span>
       </div>
     </footer>
   );
