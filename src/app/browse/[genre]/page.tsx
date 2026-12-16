@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { GENRES, byGenre, genreFromSlug, genreSlug } from "@/lib/catalog";
 import { GenreChips } from "@/components/GenreChips";
 import { RankedList, SearchBox } from "@/components/RankedList";
+import { Heading } from "@/components/Heading";
 
 export const dynamicParams = false;
 
@@ -21,7 +22,10 @@ export default async function GenrePage({ params }: PageProps<"/browse/[genre]">
   const g = genreFromSlug(genre);
   if (!g) notFound();
   return (
-    <main className="pb-6 pt-4">
+    <main className="pb-6 pt-6">
+      <div className="mx-auto mb-6 max-w-7xl px-4 md:px-8">
+        <Heading as="h1" size="page" title={g} kicker="Discover" />
+      </div>
       <Suspense>
         <SearchBox />
       </Suspense>
@@ -29,7 +33,7 @@ export default async function GenrePage({ params }: PageProps<"/browse/[genre]">
         <GenreChips active={genre} />
       </div>
       <Suspense>
-        <RankedList items={byGenre(g)} heading={`${g} series`} />
+        <RankedList items={byGenre(g)} heading="series" />
       </Suspense>
     </main>
   );

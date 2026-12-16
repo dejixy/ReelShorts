@@ -19,7 +19,7 @@ const RIGHT = [
 function useNextUp() {
   const progress = useProgress();
   const last = Object.entries(progress).sort((a, b) => b[1].at - a[1].at)[0];
-  if (!last) return { href: "/watch/bride-price/1", label: "Start" };
+  if (!last) return { href: "/watch/reborn-to-ruin-him/1", label: "Start" };
   const [slug, p] = last;
   const total = getSeries(slug)?.episodes.length ?? 1;
   const done = p.watched?.includes(p.episode);

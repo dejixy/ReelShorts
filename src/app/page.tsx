@@ -3,7 +3,6 @@ import {
   featured,
   getAllSeries,
   newReleases,
-  originals,
   rankOf,
   recommended,
   top10,
@@ -49,28 +48,14 @@ export default function Home() {
         {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="ReelShorts Originals" kicker="Made by us, nowhere else">
-        {originals().map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
-
       <ScrollRow title="They had it coming" kicker="Revenge, served in 90 seconds" moreHref="/browse/revenge">
         {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="After midnight" kicker="Wolves, vampires and the vows they break" moreHref="/browse/werewolf-and-vampire">
-        {byGenre("Werewolf & Vampire").map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
-
-      <ScrollRow title="Other worlds" kicker="Dragons, hunters and second lives" moreHref="/browse/fantasy">
-        {byGenre("Fantasy").map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
-
-      <ScrollRow title="Cold money" kicker="Billionaires, contracts and secrets" moreHref="/browse/billionaire">
-        {byGenre("Billionaire").map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
-
-      <ScrollRow title="Your next obsession" moreHref="/browse">
-        {recommended().map((s) => <SeriesCard key={s.slug} series={s} />)}
+      <ScrollRow title="After dark" kicker="Wolves, vampires, dragons and hunters" moreHref="/browse/fantasy">
+        {[...byGenre("Werewolf & Vampire"), ...byGenre("Fantasy")]
+          .filter((s, i, a) => a.indexOf(s) === i)
+          .map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
     </main>
   );

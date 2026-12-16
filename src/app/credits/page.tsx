@@ -7,23 +7,17 @@ export const metadata: Metadata = { title: "Photo credits" };
 // Placeholder poster photos, free under the Unsplash License
 // (https://unsplash.com/license). Credit isn't required, but we give it.
 const CREDITS: { slug: string; photographer: string }[] = [
-  { slug: "bride-price", photographer: "Tope A. Asokere" },
-  { slug: "the-billionaires-driver", photographer: "Oluwaferanmi Caleb" },
-  { slug: "second-wife", photographer: "McFollis" },
-  { slug: "the-ceos-fake-fiancee", photographer: "Everest Agomate" },
-  { slug: "return-of-the-disowned-son", photographer: "Dwayne Joe" },
-  { slug: "the-prince-next-door", photographer: "Gideon Hezekiah" },
-  { slug: "ten-years-too-late", photographer: "Abraham Eli" },
-  { slug: "queen-of-the-market", photographer: "Dennis Irorere" },
-  { slug: "midnight-in-abuja", photographer: "Clout Africa" },
-  { slug: "married-to-my-rivals-brother", photographer: "De'Andre Bush" },
-  { slug: "the-twin-who-stayed", photographer: "Lisa Marie Theck" },
-  { slug: "landlords-daughter", photographer: "Andrew Itaga" },
+  { slug: "reborn-to-ruin-him", photographer: "Tatsuya Moments" },
+  { slug: "the-dons-last-wife", photographer: "FOTOGRAFÍA EDITORIAL" },
+  { slug: "the-ceo-who-forgot-me", photographer: "HACA Wedding Film" },
+  { slug: "divorced-at-the-gala", photographer: "sadiq abdulmalik" },
+  { slug: "her-sisters-face", photographer: "Georgi Rusev" },
+  { slug: "obituary-for-the-living", photographer: "FOTOGRAFÍA EDITORIAL" },
+  { slug: "ten-years-too-late", photographer: "Laszlo Barta" },
   { slug: "moonbound", photographer: "Julien Riedel" },
   { slug: "the-vampire-kings-contract-bride", photographer: "Florian Olivo" },
   { slug: "the-last-dragon-keeper", photographer: "Ghavam Cheraghali" },
   { slug: "from-weakest-hunter-to-shadow-king", photographer: "Bradley Pelish" },
-  { slug: "reborn-to-ruin-him", photographer: "Tatsuya Moments" },
   { slug: "the-masked-heir", photographer: "Sara Kurfeß" },
 ];
 
@@ -39,7 +33,7 @@ export default function CreditsPage() {
       <ul className="mt-6 divide-y divide-white/[0.07]">
         {CREDITS.map((c) => (
           <li key={c.slug} className="flex justify-between gap-4 py-3 text-sm">
-            <span className="font-semibold">{getSeries(c.slug)?.title}</span>
+            <span className="t-display text-lg">{getSeries(c.slug)?.title}</span>
             <span className="text-cream/60">Photo by {c.photographer} on Unsplash</span>
           </li>
         ))}

@@ -31,7 +31,7 @@ export function SearchBox() {
             const v = e.target.value;
             router.replace(v ? `${pathname}?q=${encodeURIComponent(v)}` : pathname, { scroll: false });
           }}
-          placeholder="Search a title, a trope, a city"
+          placeholder="Search a title or a trope"
           className="w-full bg-transparent text-base outline-none placeholder:text-white/40"
         />
       </span>
@@ -48,7 +48,7 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
     <section className="mx-auto mt-6 max-w-7xl px-4 md:px-8">
       <Heading
         title={q ? `${list.length} results for “${q}”` : `${list.length} ${heading}`}
-        kicker={q ? "Search" : "Everything on ReelShorts"}
+        kicker={q ? "Search" : "Ranked by views"}
       />
       {list.length === 0 && <p className="mt-6 text-cream/50">Nothing matches that yet. Try a genre like revenge or billionaire.</p>}
       <ol className="mt-4 grid gap-x-8 gap-y-5 lg:grid-cols-2">

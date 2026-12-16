@@ -11,9 +11,9 @@ export function MyListGrid({ all }: { all: Series[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="mt-16 text-center">
-        <p className="text-lg font-semibold">Nothing saved yet</p>
-        <p className="mt-1 text-sm text-white/50">Tap + My List on any series to keep it here.</p>
+      <div className="mt-10 rounded-box border border-white/10 bg-surface/50 px-6 py-14 text-center">
+        <p className="t-display text-3xl">Nothing saved yet.</p>
+        <p className="mt-2 text-sm text-cream/50">Tap Save on any series to keep it here.</p>
         <Link href="/browse" className="btn btn-primary mt-6">
           Find something to watch
         </Link>

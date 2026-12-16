@@ -75,7 +75,7 @@ export function SiteHeader() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search a title, a trope, a city"
+            placeholder="Search a title or a trope"
             className="w-full bg-transparent outline-none placeholder:text-cream/40"
           />
         </form>

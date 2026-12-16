@@ -9,12 +9,11 @@ export function SiteFooter() {
   const pathname = usePathname();
   if (pathname.startsWith("/watch")) return null;
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-white/5 bg-[#0a0916] pb-28 md:pb-10">
-      <div className="adire-lines absolute inset-x-0 top-0 h-3 opacity-[0.12]" />
+    <footer className="relative mt-16 overflow-hidden border-t border-white/5 bg-[#05070a] pb-28 md:pb-10">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
           <Logo size="lg" />
-          <p className="t-hook mt-4 max-w-xs text-lg text-cream/70">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/55">
             Drama that fits between stops. Every episode under 90 seconds, every ending a reason to stay.
           </p>
         </div>
@@ -36,7 +35,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-cream/35 md:px-8">
-        <span>© {new Date().getFullYear()} ReelShorts. Made in Lagos. Watched everywhere.</span>
+        <span>© {new Date().getFullYear()} ReelShorts. Short dramas, watched everywhere.</span>
         <span>Test build. Series, views and charts are sample data. <a href="/credits" className="underline hover:text-cream">Photo credits</a></span>
       </div>
     </footer>
