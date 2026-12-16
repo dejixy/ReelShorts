@@ -21,15 +21,15 @@ export function ScrollRow({
     ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.85, behavior: "smooth" });
 
   return (
-    <section className="group/row relative mt-8 first:mt-4">
+    <section className="group/row relative mt-10 first:mt-4">
       <div className="mx-auto flex max-w-7xl items-end justify-between px-4 md:px-8">
         <div>
-          {kicker && <p className="text-xs text-white/50">{kicker}</p>}
-          <h2 className="text-lg font-bold tracking-tight md:text-2xl">{title}</h2>
+          <h2 className="font-display text-[1.7rem] font-black uppercase leading-none tracking-tight md:text-4xl">{title}</h2>
+          {kicker && <p className="mt-1 text-xs text-cream/50 md:text-sm">{kicker}</p>}
         </div>
         {moreHref && (
-          <Link href={moreHref} className="flex items-center text-xs text-white/50 hover:text-white md:text-sm">
-            View more <ChevronRight className="h-4 w-4" />
+          <Link href={moreHref} className="flex shrink-0 items-center text-xs font-semibold text-accent hover:underline md:text-sm">
+            See all <ChevronRight className="h-4 w-4" />
           </Link>
         )}
       </div>
@@ -43,14 +43,14 @@ export function ScrollRow({
         <button
           onClick={() => scroll(-1)}
           aria-label="Scroll left"
-          className="absolute left-1 top-1/3 hidden rounded-full bg-black/70 p-2 opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute left-1 top-1/3 hidden rounded-full bg-accent p-2 text-[#141019] opacity-0 transition group-hover/row:opacity-100 md:block"
         >
           <ChevronLeft />
         </button>
         <button
           onClick={() => scroll(1)}
           aria-label="Scroll right"
-          className="absolute right-1 top-1/3 hidden rounded-full bg-black/70 p-2 opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute right-1 top-1/3 hidden rounded-full bg-accent p-2 text-[#141019] opacity-0 transition group-hover/row:opacity-100 md:block"
         >
           <ChevronRight />
         </button>

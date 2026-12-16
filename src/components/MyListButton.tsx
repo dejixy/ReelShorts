@@ -26,17 +26,17 @@ export function MyListButton({
     return (
       <button onClick={onClick} aria-label={inList ? "Remove from My List" : "Add to My List"} className={className}>
         <Icon className="h-6 w-6" />
-        <span className="text-[10px] font-semibold">{inList ? "Saved" : "My List"}</span>
+        <span className="text-[10px] font-semibold">{inList ? "Saved" : "Save"}</span>
       </button>
     );
   }
   return (
     <button
       onClick={onClick}
-      className={`flex items-center justify-center gap-2 rounded-full bg-white/15 px-6 py-3 font-bold backdrop-blur transition hover:bg-white/25 ${className}`}
+      className={`flex items-center justify-center gap-2 rounded-full border-2 border-cream/25 px-5 py-3 font-bold transition hover:border-cream/60 ${className}`}
     >
       <Icon className="h-5 w-5" />
-      {inList ? "In My List" : "My List"}
+      {inList ? "Saved" : "Save"}
     </button>
   );
 }

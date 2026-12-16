@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   byGenre,
   featured,
@@ -9,20 +10,22 @@ import {
   top10,
   trending,
 } from "@/lib/catalog";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { HeroStack } from "@/components/HeroStack";
 import { GenreChips } from "@/components/GenreChips";
 import { ContinueWatching } from "@/components/ContinueWatching";
 import { ScrollRow } from "@/components/ScrollRow";
 import { SeriesCard } from "@/components/SeriesCard";
-import { Top10Row } from "@/components/Top10Row";
+import { HookRow } from "@/components/HookRow";
+import { TheChart } from "@/components/TheChart";
+import { ChevronRight } from "@/components/icons";
 
 export default function Home() {
   const hero = featured();
   const ranks = Object.fromEntries(hero.map((s) => [s.slug, rankOf(s.slug)]));
 
   return (
-    <main className="pb-28 md:pb-16">
-      <HeroCarousel items={hero} ranks={ranks} />
+    <main className="pb-32 md:pb-20">
+      <HeroStack items={hero} ranks={ranks} />
 
       <div className="mt-6">
         <GenreChips />
@@ -30,30 +33,45 @@ export default function Home() {
 
       <ContinueWatching all={getAllSeries()} />
 
-      <ScrollRow title="Trending now" moreHref="/browse">
+      <ScrollRow title="Everybody's watching" kicker="The series Lagos can't stop talking about" moreHref="/browse">
         {trending().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <Top10Row items={top10()} />
+      <HookRow items={[...trending(), ...recommended()].filter((s, i, a) => a.indexOf(s) === i).slice(0, 6)} />
 
-      <ScrollRow title="New releases" moreHref="/browse">
+      <section className="mx-auto mt-12 max-w-7xl px-4 md:px-8">
+        <div className="flex items-end justify-between">
+          <div>
+            <h2 className="font-display text-[1.7rem] font-black uppercase leading-none tracking-tight md:text-4xl">The Chart</h2>
+            <p className="mt-1 text-xs text-cream/50 md:text-sm">Today&apos;s most watched, and who&apos;s climbing</p>
+          </div>
+          <Link href="/chart" className="flex items-center text-xs font-semibold text-accent hover:underline md:text-sm">
+            Full chart <ChevronRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-3">
+          <TheChart items={top10().slice(0, 6)} compact />
+        </div>
+      </section>
+
+      <ScrollRow title="Fresh drops" kicker="New this week" moreHref="/browse">
         {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="ReelShorts Originals" kicker="Only here">
-        {originals().map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
+      <ScrollRow title="ReelShorts Originals" kicker="Made by us, nowhere else">
+        {originals().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="Top recommended" moreHref="/browse">
+      <ScrollRow title="They had it coming" kicker="Revenge, served in 90 seconds" moreHref="/browse/revenge">
+        {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="Soft life, hard choices" kicker="Billionaires, contracts and secrets" moreHref="/browse/billionaire">
+        {byGenre("Billionaire").map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="Your next obsession" moreHref="/browse">
         {recommended().map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
-
-      <ScrollRow title="Sweet revenge" kicker="They had it coming" moreHref="/browse/revenge">
-        {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
-      </ScrollRow>
-
-      <ScrollRow title="Billionaire romance" kicker="Money can't buy this" moreHref="/browse/billionaire">
-        {byGenre("Billionaire").map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
       </ScrollRow>
     </main>
   );

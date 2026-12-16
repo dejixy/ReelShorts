@@ -37,10 +37,10 @@ export function EpisodeGrid({
             title={e.title}
             className={`relative grid aspect-square place-items-center rounded-lg text-base font-bold transition ${
               isHere
-                ? "bg-accent text-white"
+                ? "bg-accent text-[#141019]"
                 : watched.has(e.number)
-                  ? "bg-white/5 text-white/35"
-                  : "bg-white/10 text-white hover:bg-white/20"
+                  ? "bg-surface/50 text-cream/30 line-through decoration-2"
+                  : "bg-surface text-cream hover:bg-white/10"
             }`}
           >
             {e.number}

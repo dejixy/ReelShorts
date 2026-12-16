@@ -44,3 +44,12 @@ export const VolumeIcon = ({ muted, className = "h-5 w-5" }: P & { muted: boolea
     {muted ? <path d="m22 9-6 6M16 9l6 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />}
   </svg>
 );
+export const ChartIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg viewBox="0 0 24 24" {...base} className={className}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+);
+export const ArrowUp = ({ className = "h-3 w-3" }: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M12 5 4 15h16z" /></svg>
+);
+export const ArrowDown = ({ className = "h-3 w-3" }: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}><path d="M12 19 4 9h16z" /></svg>
+);

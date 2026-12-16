@@ -40,6 +40,7 @@ export default async function WatchPage({ params }: PageProps<"/watch/[slug]/[ep
         synopsis: episode.synopsis,
         durationSec: episode.durationSec,
         free: episode.free,
+        cliffhanger: episode.cliffhanger,
       }}
       totalEpisodes={series.episodes.length}
       episodes={series.episodes.map(({ number, title, free }) => ({ number, title, free }))}

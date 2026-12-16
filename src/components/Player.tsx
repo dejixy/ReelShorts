@@ -14,7 +14,7 @@ type Props = {
   seriesSlug: string;
   seriesTitle: string;
   palette: [string, string];
-  episode: { number: number; title: string; synopsis: string; durationSec: number; free: boolean };
+  episode: { number: number; title: string; synopsis: string; durationSec: number; free: boolean; cliffhanger?: string };
   totalEpisodes: number;
   episodes: { number: number; title: string; free: boolean }[];
   video: ResolvedVideo;
@@ -259,17 +259,18 @@ export function Player({
               className="absolute inset-0"
               style={{ background: `linear-gradient(170deg, ${a} 0%, #050505 60%, ${b} 150%)` }}
             >
+              <div className="adire absolute inset-0 opacity-[0.06]" />
               <div
                 className={`absolute -inset-1/3 opacity-40 blur-3xl ${playing ? "animate-drift" : ""}`}
                 style={{ background: `radial-gradient(circle at 40% 35%, ${b}, transparent 50%)` }}
               />
               {!locked && (
                 <div className="absolute inset-x-0 top-[20%] px-8 text-center">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/50">
-                    Placeholder episode
+                  <p className="font-display text-sm font-black uppercase tracking-[0.3em] text-accent">
+                    Episode {episode.number}
                   </p>
-                  <p className="mt-3 text-2xl font-black leading-tight">{episode.title}</p>
-                  <p className="mt-2 text-sm text-white/60">Video coming soon. Playback is simulated.</p>
+                  <p className="mt-2 font-display text-5xl font-black uppercase leading-[0.85]">{episode.title}</p>
+                  <p className="mt-4 text-xs text-cream/50">Video coming soon. Playback is simulated.</p>
                 </div>
               )}
             </div>
@@ -381,8 +382,15 @@ export function Player({
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/75 p-8 text-center backdrop-blur-sm">
             {next ? (
               <>
-                <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Up next in {countdown}</p>
-                <p className="text-2xl font-black">
+                {episode.cliffhanger && (
+                  <>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-cream/50">Episode {episode.number} ended on</p>
+                    <p className="max-w-xs font-serif text-2xl italic leading-snug text-accent">{episode.cliffhanger}</p>
+                    <div className="my-2 h-px w-16 bg-cream/20" />
+                  </>
+                )}
+                <p className="text-xs font-semibold uppercase tracking-widest text-cream/50">Up next in {countdown}</p>
+                <p className="font-display text-4xl font-black uppercase leading-none">
                   Ep {next.number}: {next.title}
                 </p>
                 <button
@@ -390,7 +398,7 @@ export function Player({
                     track("next_episode_click", { ...epProps, via: "button" });
                     goTo(next.number);
                   }}
-                  className="rounded-full bg-accent px-8 py-3 font-bold text-white"
+                  className="rounded-full bg-accent px-8 py-3 font-bold text-[#141019] shadow-[0_4px_0_var(--hot)]"
                 >
                   ▶ Play now
                 </button>
@@ -402,7 +410,7 @@ export function Player({
               <>
                 <p className="text-2xl font-black">You finished {seriesTitle}</p>
                 <p className="text-white/60">New series drop soon.</p>
-                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-white">
+                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-[#141019] shadow-[0_4px_0_var(--hot)]">
                   Browse more
                 </Link>
               </>

@@ -23,22 +23,22 @@ export function ContinueWatching({ all }: { all: Series[] }) {
   if (items.length === 0) return null;
 
   return (
-    <ScrollRow title="Continue watching">
+    <ScrollRow title="Finish what you started">
       {items.map(({ s, ep, pct }) => (
         <Link key={s.slug} href={`/watch/${s.slug}/${ep}`} className="group block w-[30vw] max-w-[150px] shrink-0 snap-start md:w-[160px] md:max-w-none">
           <div className="relative overflow-hidden rounded-xl">
             <Poster series={s} size="sm" />
             <div className="absolute inset-0 grid place-items-center">
-              <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-white/80 bg-black/40 backdrop-blur transition group-hover:scale-110">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-[#141019] backdrop-blur transition group-hover:scale-110">
                 <PlayIcon className="ml-0.5 h-5 w-5" />
               </span>
             </div>
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+            <div className="absolute inset-x-0 bottom-0 h-1.5 bg-black/60">
               <div className="h-full bg-accent" style={{ width: `${Math.max(pct, 4)}%` }} />
             </div>
           </div>
-          <p className="mt-1.5 text-xs font-semibold">{s.title}</p>
-          <p className="text-[11px] text-white/50">Episode {ep} of {s.episodes.length}</p>
+          <p className="mt-2 text-sm font-bold">{s.title}</p>
+          <p className="text-[11px] text-cream/50">Episode {ep} of {s.episodes.length}</p>
         </Link>
       ))}
     </ScrollRow>

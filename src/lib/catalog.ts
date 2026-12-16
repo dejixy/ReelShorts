@@ -19,6 +19,8 @@ export type Episode = {
   synopsis: string;
   durationSec: number;
   free: boolean;
+  // Final line of the episode, shown on the end screen
+  cliffhanger?: string;
   video: VideoSource;
 };
 
@@ -29,6 +31,11 @@ export type Series = {
   slug: string;
   title: string;
   tagline: string;
+  // The line that ends the latest episode. Micro-drama sells on the hook,
+  // so it's shown on cards, in the hero and on the end-of-episode screen.
+  hook: string;
+  // Movement in The Chart since yesterday (demo); undefined means new entry
+  chartMove?: number;
   synopsis: string;
   genres: Genre[];
   tags: string[];
@@ -86,6 +93,7 @@ const series: Series[] = [
     slug: "bride-price",
     title: "Bride Price",
     tagline: "Jilted at her own introduction. Hired to plan his wedding. Ready to take it all back.",
+    hook: "“Oh, and the company is mine too.”",
     synopsis:
       "Humiliated at her own engagement when her fiancé chooses her best friend, Lagos wedding planner Ada takes the job of planning their wedding, and uses every guest list, contract and slideshow to take back the company they stole.",
     genres: ["Revenge", "Billionaire", "Second Chance"],
@@ -98,22 +106,24 @@ const series: Series[] = [
     original: true,
     trending: true,
     episodes: [
-      { number: 1, title: "The Introduction", synopsis: "At Ada's introduction ceremony, Mama Bakare rejects the bride price and Tobi announces he is marrying Kemi.", durationSec: 73, free: true, video: ph },
-      { number: 2, title: "Viral", synopsis: "The ceremony trends as #BridePriceBabe. Then Kemi calls to hire Ada to plan her wedding.", durationSec: 68, free: true, video: ph },
-      { number: 3, title: "The Contract", synopsis: "Ada walks into her old Lekki office as Kemi's employee, and meets Dayo, the wedding's cold sponsor.", durationSec: 72, free: true, video: ph },
-      { number: 4, title: "Seating Chart", synopsis: "Ada maps Kemi's vendors while Chidi copies the forged transfer file. Tobi corners Ada.", durationSec: 75, free: true, video: ph },
-      { number: 5, title: "Owambe", synopsis: "Kemi spills red wine on Ada in front of everyone. Dayo cuts in and asks her to dance.", durationSec: 80, free: true, video: ph },
-      { number: 6, title: "The Offer", synopsis: "Dayo reveals Tobi moved ₦2 billion out of his company, and proposes a partnership.", durationSec: 78, free: true, video: ph },
-      { number: 7, title: "Cold Feet", synopsis: "Ada walks away from Dayo. Kemi has Chidi arrested on a false charge.", durationSec: 74, free: true, video: ph },
-      { number: 8, title: "Aso Ebi", synopsis: "Ada pretends to give up. On Dayo's rooftop, they finally kiss.", durationSec: 82, free: true, video: ph },
-      { number: 9, title: "Rehearsal", synopsis: "Tobi offers to turn on Kemi if Ada takes him back, and Ada plays along.", durationSec: 85, free: false, video: ph },
-      { number: 10, title: "The Wedding", synopsis: "At the Eko Grand, the slideshow plays, and every lie comes out.", durationSec: 90, free: false, video: ph },
+      { number: 1, title: "The Introduction", synopsis: "At Ada's introduction ceremony, Mama Bakare rejects the bride price and Tobi announces he is marrying Kemi.", durationSec: 73, free: true, cliffhanger: "Kemi holds up the share transfer: “The company is mine too.”", video: ph },
+      { number: 2, title: "Viral", synopsis: "The ceremony trends as #BridePriceBabe. Then Kemi calls to hire Ada to plan her wedding.", durationSec: 68, free: true, cliffhanger: "Ada, eyes dry, answers the phone: “Send the contract.”", video: ph },
+      { number: 3, title: "The Contract", synopsis: "Ada walks into her old Lekki office as Kemi's employee, and meets Dayo, the wedding's cold sponsor.", durationSec: 72, free: true, cliffhanger: "Alone, Dayo opens a file with Ada’s photo in it: “She’s perfect.”", video: ph },
+      { number: 4, title: "Seating Chart", synopsis: "Ada maps Kemi's vendors while Chidi copies the forged transfer file. Tobi corners Ada.", durationSec: 75, free: true, cliffhanger: "Kemi sees Tobi and Ada through the glass.", video: ph },
+      { number: 5, title: "Owambe", synopsis: "Kemi spills red wine on Ada in front of everyone. Dayo cuts in and asks her to dance.", durationSec: 80, free: true, cliffhanger: "Dayo whispers: “I know who forged your signature. Meet me tomorrow.”", video: ph },
+      { number: 6, title: "The Offer", synopsis: "Dayo reveals Tobi moved ₦2 billion out of his company, and proposes a partnership.", durationSec: 78, free: true, cliffhanger: "Ada finds Dayo’s file on her: “You used me too?”", video: ph },
+      { number: 7, title: "Cold Feet", synopsis: "Ada walks away from Dayo. Kemi has Chidi arrested on a false charge.", durationSec: 74, free: true, cliffhanger: "Kemi: “Drop it, or your brother stays inside.”", video: ph },
+      { number: 8, title: "Aso Ebi", synopsis: "Ada pretends to give up. On Dayo's rooftop, they finally kiss.", durationSec: 82, free: true, cliffhanger: "Tobi finds the evidence folder in Ada’s bag and photographs it.", video: ph },
+      { number: 9, title: "Rehearsal", synopsis: "Tobi offers to turn on Kemi if Ada takes him back, and Ada plays along.", durationSec: 85, free: false, cliffhanger: "Kemi swaps the wedding slideshow file.", video: ph },
+      { number: 10, title: "The Wedding", synopsis: "At the Eko Grand, the slideshow plays, and every lie comes out.", durationSec: 90, free: false, cliffhanger: "An unknown number: “Ask him how he really met her.”", video: ph },
     ],
   },
   {
     slug: "the-billionaires-driver",
     title: "The Billionaire's Driver",
     tagline: "He drives her every day. She has no idea who he really is.",
+    hook: "“Your father knew my name once. He’ll remember it soon.”",
+    chartMove: 3,
     synopsis: "An heiress fires driver after driver until Obinna, who never flinches. What she doesn't know is that he's the son of the man her father ruined.",
     genres: ["Billionaire", "Secret Identity"],
     tags: ["slowburn", "classdivide", "hiddenidentity"],
@@ -130,6 +140,8 @@ const series: Series[] = [
     slug: "second-wife",
     title: "Second Wife",
     tagline: "The new wife moved in. The first wife moved her pieces.",
+    hook: "“She’s not my rival. She’s my weapon.”",
+    chartMove: 0,
     synopsis: "When Chief brings home a young second wife, Mama Ngozi refuses to fight her. Instead she makes her an ally, and together they come for him.",
     genres: ["Family Drama", "Revenge"],
     tags: ["polygamy", "karmapayback", "strongwomen"],
@@ -146,6 +158,8 @@ const series: Series[] = [
     slug: "the-ceos-fake-fiancee",
     title: "The CEO's Fake Fiancée",
     tagline: "Six months. One contract. Absolutely no feelings.",
+    hook: "“Rule number one: you don’t fall in love with me.”",
+    chartMove: 1,
     synopsis: "A broke nurse signs a contract to play a billionaire's fiancée for his dying grandmother. The contract has rules. They break every one.",
     genres: ["Contract Marriage", "Billionaire"],
     tags: ["fakedating", "grumpysunshine", "contractlovers"],
@@ -161,6 +175,8 @@ const series: Series[] = [
     slug: "return-of-the-disowned-son",
     title: "Return of the Disowned Son",
     tagline: "They threw him out with nothing. He came back owning the building.",
+    hook: "“You sold the house to the wrong buyer, Father.”",
+    chartMove: -2,
     synopsis: "Cut off by his family for marrying for love, Femi returns ten years later as the investor they're begging to save the family business.",
     genres: ["Underdog Rise", "Revenge", "Family Drama"],
     tags: ["karmapayback", "allTooLate", "comeback"],
@@ -176,6 +192,7 @@ const series: Series[] = [
     slug: "the-prince-next-door",
     title: "The Prince Next Door",
     tagline: "Her noisy new neighbour is heir to a throne. He forgot to mention it.",
+    hook: "“Abeg, which kind musician has bodyguards?”",
     synopsis: "Zainab thinks the man in the flat next door is a jobless musician. He's actually a crown prince hiding from an arranged marriage.",
     genres: ["Royalty", "Secret Identity", "Comedy"],
     tags: ["royalromance", "neighbours", "arrangedmarriage"],
@@ -192,6 +209,8 @@ const series: Series[] = [
     slug: "ten-years-too-late",
     title: "Ten Years Too Late",
     tagline: "He left for London and promised to come back. He did, on her wedding day.",
+    hook: "“I wrote to you every week. She burned every letter.”",
+    chartMove: 2,
     synopsis: "Ten years after he vanished, Kunle walks into Funmi's wedding with the letter he never sent. Now she has to choose.",
     genres: ["Second Chance"],
     tags: ["firstlove", "lovetriangle", "diaspora"],
@@ -207,6 +226,8 @@ const series: Series[] = [
     slug: "queen-of-the-market",
     title: "Queen of the Market",
     tagline: "From one tray of akara to the richest woman in Balogun.",
+    hook: "“Write their names down. All of them.”",
+    chartMove: -1,
     synopsis: "When her husband's family seizes everything after his death, Iya Bose starts over with one tray of akara, and a list of everyone who wronged her.",
     genres: ["Underdog Rise", "Family Drama"],
     tags: ["ragstoriches", "widow", "business"],
@@ -221,6 +242,7 @@ const series: Series[] = [
     slug: "midnight-in-abuja",
     title: "Midnight in Abuja",
     tagline: "One wrong hotel room. One dead senator. One night to clear her name.",
+    hook: "“If I killed him, why is my key card still in his pocket?”",
     synopsis: "A journalist wakes up in the wrong suite next to a body, and the only person who believes her is the detective who arrested her brother.",
     genres: ["Thriller"],
     tags: ["mystery", "framed", "enemiestolovers"],
@@ -236,6 +258,8 @@ const series: Series[] = [
     slug: "married-to-my-rivals-brother",
     title: "Married to My Rival's Brother",
     tagline: "The fastest way to ruin her? Become her sister-in-law.",
+    hook: "“Welcome to the family, sister.”",
+    chartMove: 4,
     synopsis: "Nneka marries the quiet younger brother of the woman who stole her career. It was meant to be strategy. It turns into something else.",
     genres: ["Contract Marriage", "Revenge"],
     tags: ["marriageofconvenience", "rivals", "slowburn"],
@@ -251,6 +275,8 @@ const series: Series[] = [
     slug: "the-twin-who-stayed",
     title: "The Twin Who Stayed",
     tagline: "Her sister vanished. She took her place. Nobody noticed, except him.",
+    hook: "“You’re not my wife. So where is she?”",
+    chartMove: -3,
     synopsis: "After her rich twin disappears, Kamsi steps into her life to find out what happened, and her sister's husband starts falling for the wrong woman.",
     genres: ["Secret Identity", "Thriller"],
     tags: ["twins", "identityswap", "mystery"],
@@ -266,6 +292,7 @@ const series: Series[] = [
     slug: "landlords-daughter",
     title: "The Landlord's Daughter",
     tagline: "He's three months behind on rent. She's the one sent to collect.",
+    hook: "“Daddy said evict you. He didn’t say today.”",
     synopsis: "A strict landlord sends his daughter to evict the broke comedian in Flat 4. He makes her laugh instead. Her father is not amused.",
     genres: ["Comedy", "Second Chance"],
     tags: ["romcom", "lagoslife", "opposites"],

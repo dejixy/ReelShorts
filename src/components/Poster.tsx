@@ -10,7 +10,7 @@ const fontClass: Record<TitleFont, string> = {
 };
 
 // Size tuning per title font (script runs small, condensed runs narrow)
-const scale: Record<TitleFont, number> = { serif: 1, script: 1.35, condensed: 1.25, royal: 0.85 };
+const scale: Record<TitleFont, number> = { serif: 1, script: 1.15, condensed: 1.25, royal: 0.85 };
 
 // 9:16 poster. Uses real artwork when `poster` is set, otherwise a generated
 // cinematic poster (gradient, light, grain, symbol and styled title).
@@ -18,21 +18,24 @@ export function Poster({
   series,
   size = "md",
   badge,
+  bare = false,
   className = "",
 }: {
   series: Series;
   size?: "sm" | "md" | "lg";
   badge?: React.ReactNode;
+  // Hide title and labels, for tiny thumbnails
+  bare?: boolean;
   className?: string;
 }) {
   const [a, b] = series.palette;
-  const base = size === "lg" ? 2.1 : size === "md" ? 1.15 : 0.95; // rem
-  const titleSize = `${base * scale[series.font]}rem`;
+  // Title scales with the poster's own width (container query units)
+  const titleSize = `${11 * scale[series.font]}cqw`;
 
   return (
     <div
-      className={`relative aspect-[9/16] overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-black/40 ${className}`}
-      style={{ background: `linear-gradient(165deg, ${a} 0%, #0a0a0a 62%, ${b}55 120%)` }}
+      className={`@container relative aspect-[9/16] overflow-hidden rounded-md bg-surface shadow-lg shadow-black/50 ${className}`}
+      style={{ background: `linear-gradient(165deg, ${a} 0%, #0a0a0a 62%, ${b}55 120%), #0a0a0a` }}
     >
       {series.poster ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -49,29 +52,31 @@ export function Poster({
             name={series.motif}
             className="absolute left-1/2 top-[14%] w-[68%] -translate-x-1/2 opacity-80 drop-shadow-[0_0_18px_rgba(255,255,255,0.35)]"
           />
-          {/* light streak */}
-          <div className="absolute inset-y-0 left-[-30%] w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          {/* adire cloth texture */}
+          <div className="adire absolute inset-0 opacity-[0.045]" />
           <div className="grain absolute inset-0 opacity-40" />
+          {/* printed-poster inner frame */}
+          <div className="absolute inset-[6px] rounded-[3px] border border-cream/15" />
         </>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
 
       {badge && <div className="absolute left-0 top-0">{badge}</div>}
-      {series.original && (
-        <div className="absolute right-2 top-2 rounded bg-black/50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-gold backdrop-blur">
+      {series.original && !bare && (
+        <div className="absolute right-2.5 top-2.5 font-display text-[10px] font-black uppercase tracking-[0.2em] text-accent">
           Original
         </div>
       )}
 
-      {!series.poster && (
+      {!series.poster && !bare && (
         <div className="absolute inset-x-0 bottom-0 p-3 text-center">
           <div
-            className={`${fontClass[series.font]} leading-[0.95] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]`}
+            className={`${fontClass[series.font]} break-words leading-[0.95] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]`}
             style={{ fontSize: titleSize, color: series.font === "royal" ? "var(--gold)" : undefined }}
           >
             {series.title}
           </div>
-          {size !== "sm" && (
+          {size === "lg" && (
             <div className="mt-2 text-[8px] font-semibold uppercase tracking-[0.35em] text-white/50">
               {SITE_NAME}
             </div>
@@ -84,16 +89,15 @@ export function Poster({
 
 export function Top10Badge({ rank }: { rank: number }) {
   return (
-    <div className="flex flex-col items-center rounded-br-lg bg-accent px-1.5 py-1 text-white shadow">
-      <span className="text-[7px] font-black leading-none tracking-wider">TOP</span>
-      <span className="text-sm font-black leading-none">{rank}</span>
+    <div className="m-1.5 rounded-sm bg-accent px-1.5 py-0.5 font-display text-sm font-black leading-none text-[#141019] shadow-[2px_2px_0_#000]">
+      #{rank}
     </div>
   );
 }
 
 export function NewBadge() {
   return (
-    <div className="rounded-br-lg bg-white px-2 py-1 text-[9px] font-black uppercase tracking-wider text-black shadow">
+    <div className="m-1.5 flex items-center gap-1 rounded-sm bg-hot px-1.5 py-0.5 font-display text-xs font-black uppercase leading-none tracking-wide text-white shadow-[2px_2px_0_#000]">
       New
     </div>
   );

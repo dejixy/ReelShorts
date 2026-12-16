@@ -29,52 +29,51 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const freeCount = s.episodes.filter((e) => e.free).length;
 
   return (
-    <main className="pb-28 md:pb-16">
-      <section className="relative -mt-14 overflow-hidden pt-16 md:-mt-16 md:pt-24">
-        <div
-          className="absolute inset-0"
-          style={{ background: `radial-gradient(ellipse at 25% 20%, ${s.palette[0]} 0%, transparent 60%), radial-gradient(ellipse at 90% 60%, ${s.palette[1]}30, transparent 55%)` }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
+    <main className="pb-32 md:pb-20">
+      <section className="relative mx-auto max-w-6xl md:px-8 md:pt-6">
+        <div className="relative overflow-hidden bg-[#17154a] md:rounded-[28px]">
+          <div className="adire absolute inset-0 opacity-[0.04]" />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(120deg, ${s.palette[0]}dd 0%, transparent 55%)` }} />
 
-        <div className="relative mx-auto grid max-w-5xl gap-6 px-4 md:grid-cols-[260px_1fr] md:gap-10 md:px-8">
-          <Poster series={s} size="lg" className="mx-auto w-44 ring-1 ring-white/10 md:w-full" />
-          <div className="text-center md:pt-6 md:text-left">
-            {s.original && <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">ReelShorts Original</p>}
-            <h1 className="mt-1 text-3xl font-black tracking-tight md:text-5xl">{s.title}</h1>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-white/60 md:justify-start">
-              {rank && <span className="font-bold text-accent">#{rank} today</span>}
-              <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)} views</span>
-              <span>{s.episodes.length} episodes</span>
-              <span>{freeCount} free</span>
-            </div>
-            <div className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-3 md:mx-0">
-              <PlayButton slug={s.slug} total={s.episodes.length} />
-              <MyListButton slug={s.slug} />
-            </div>
-            <p className="mt-4 text-lg font-medium text-white/90">{s.tagline}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">{s.synopsis}</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-1.5 md:justify-start">
-              {s.genres.map((g) => (
-                <span key={g} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/80">{g}</span>
-              ))}
-              {s.tags.map((t) => (
-                <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/50">#{t}</span>
-              ))}
+          <div className="relative grid gap-6 px-5 py-8 md:grid-cols-[240px_1fr] md:gap-12 md:p-12">
+            <Poster series={s} size="lg" className="mx-auto w-40 -rotate-2 shadow-[8px_8px_0_rgba(0,0,0,0.45)] md:w-full" />
+            <div className="text-center md:text-left">
+              {s.original && <p className="font-display text-sm font-black uppercase tracking-[0.25em] text-accent">ReelShorts Original</p>}
+              <h1 className="mt-1 font-display text-5xl font-black uppercase leading-[0.85] tracking-tight md:text-7xl">{s.title}</h1>
+              <blockquote className="mt-4 font-serif text-xl italic leading-snug text-accent md:text-2xl">{s.hook}</blockquote>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-cream/60 md:justify-start">
+                {rank && <span className="font-bold text-accent">#{rank} on The Chart</span>}
+                <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)} views</span>
+                <span>{s.episodes.length} episodes</span>
+                <span>{freeCount} free</span>
+              </div>
+              <div className="mx-auto mt-5 grid max-w-sm grid-cols-[1.4fr_1fr] gap-3 md:mx-0">
+                <PlayButton slug={s.slug} total={s.episodes.length} />
+                <MyListButton slug={s.slug} />
+              </div>
+              <p className="mt-6 text-sm leading-relaxed text-cream/70">{s.synopsis}</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-1.5 md:justify-start">
+                {s.genres.map((g) => (
+                  <span key={g} className="rounded-sm border-2 border-cream/20 px-2 py-0.5 font-display text-sm font-extrabold uppercase tracking-wide text-cream/80">{g}</span>
+                ))}
+                {s.tags.map((t) => (
+                  <span key={t} className="px-1 py-0.5 text-xs text-cream/45">#{t}</span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto mt-10 max-w-5xl px-4 md:px-8">
+      <section className="mx-auto mt-10 max-w-6xl px-4 md:px-8">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="text-lg font-bold md:text-xl">Episodes</h2>
-          <span className="text-xs text-white/50">1 to {s.episodes.length}</span>
+          <h2 className="font-display text-[1.7rem] font-black uppercase leading-none md:text-4xl">Episodes</h2>
+          <span className="text-xs text-cream/50">{freeCount} free · locked ones unlock soon</span>
         </div>
         <EpisodeGrid slug={s.slug} episodes={s.episodes.map(({ number, title, free }) => ({ number, title, free }))} />
       </section>
 
-      <ScrollRow title="More like this">
+      <ScrollRow title="If you liked this" kicker="Same energy, different drama">
         {similar(s).map((o) => <SeriesCard key={o.slug} series={o} />)}
       </ScrollRow>
     </main>

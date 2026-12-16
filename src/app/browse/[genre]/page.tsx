@@ -21,7 +21,7 @@ export default async function GenrePage({ params }: PageProps<"/browse/[genre]">
   const g = genreFromSlug(genre);
   if (!g) notFound();
   return (
-    <main className="pb-28 pt-2 md:pb-16">
+    <main className="pb-32 pt-4 md:pb-20">
       <Suspense>
         <SearchBox />
       </Suspense>

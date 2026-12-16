@@ -11,16 +11,16 @@ export const metadata: Metadata = { title: "Browse" };
 export default function BrowsePage() {
   const ranked = [...getAllSeries()].sort((a, b) => b.views - a.views);
   return (
-    <main className="pb-28 pt-2 md:pb-16">
+    <main className="pb-32 pt-4 md:pb-20">
       <Suspense>
         <SearchBox />
       </Suspense>
       <div className="mt-4">
         <GenreChips />
       </div>
-      <ScrollRow title="Hottest Originals">
+      <ScrollRow title="Only on ReelShorts">
         {originals().map((s) => (
-          <SeriesCard key={s.slug} series={s} width="w-[26vw] max-w-[130px] md:w-[150px] md:max-w-none" />
+          <SeriesCard key={s.slug} series={s} showHook={false} width="w-[28vw] max-w-[140px] md:w-[160px] md:max-w-none" />
         ))}
       </ScrollRow>
       <Suspense>
