@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSeries } from "@/lib/catalog";
+import { Heading } from "@/components/Heading";
 
 export const metadata: Metadata = { title: "Photo credits" };
 
@@ -29,7 +30,7 @@ const CREDITS: { slug: string; photographer: string }[] = [
 export default function CreditsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-6 pt-6 md:px-8">
-      <h1 className="t-display text-5xl md:text-7xl">Photo credits</h1>
+      <Heading as="h1" size="page" title="Photo credits" kicker="Thank you" />
       <p className="mt-3 text-sm text-cream/60">
         Placeholder poster photos come from Unsplash and are free to use under the{" "}
         <a href="https://unsplash.com/license" className="text-accent underline">Unsplash License</a>. They stand in

@@ -13,7 +13,6 @@ const body = Familjen_Grotesk({ variable: "--font-body", subsets: ["latin"] });
 const display = Bodoni_Moda({
   variable: "--font-display",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   axes: ["opsz"],
 });
 
@@ -30,14 +29,16 @@ export const viewport: Viewport = {
 };
 
 function tickerItems() {
-  const fresh = newReleases().slice(0, 3).map((s) => ({
+  const fresh = newReleases().slice(0, 4).map((s) => ({
     label: "New",
-    text: `${s.title}: episode ${Math.min(2, s.episodes.length)} just dropped`,
+    title: s.title,
+    note: `Episode ${Math.min(2, s.episodes.length)} just dropped`,
     href: `/series/${s.slug}`,
   }));
-  const chart = top10().slice(0, 3).map((s, i) => ({
+  const chart = top10().slice(0, 4).map((s, i) => ({
     label: `#${i + 1}`,
-    text: `${s.title} on The Chart`,
+    title: s.title,
+    note: i === 0 ? "Top of The Chart" : "On The Chart",
     href: `/series/${s.slug}`,
   }));
   return fresh.flatMap((f, i) => [f, chart[i]]).filter(Boolean);

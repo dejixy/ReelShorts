@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Heading } from "./Heading";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "./icons";
 
@@ -21,17 +21,9 @@ export function ScrollRow({
     ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.85, behavior: "smooth" });
 
   return (
-    <section className="group/row relative mt-10 first:mt-4">
-      <div className="mx-auto flex max-w-7xl items-end justify-between px-4 md:px-8">
-        <div>
-          <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">{title}</h2>
-          {kicker && <p className="mt-1 text-xs text-cream/50 md:text-sm">{kicker}</p>}
-        </div>
-        {moreHref && (
-          <Link href={moreHref} className="flex shrink-0 items-center text-xs font-semibold text-accent hover:underline md:text-sm">
-            See all <ChevronRight className="h-4 w-4" />
-          </Link>
-        )}
+    <section className="group/row relative mt-14 first:mt-6">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <Heading title={title} kicker={kicker} href={moreHref} />
       </div>
       <div className="relative mx-auto max-w-7xl">
         <div

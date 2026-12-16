@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { formatViews, type Series } from "@/lib/catalog";
 import { Poster } from "./Poster";
+import { Heading } from "./Heading";
 import { EyeIcon, ListIcon, SearchIcon } from "./icons";
 
 function matches(s: Series, q: string) {
@@ -45,9 +46,10 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
 
   return (
     <section className="mx-auto mt-6 max-w-7xl px-4 md:px-8">
-      <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">
-        {q ? `${list.length} results for "${q}"` : `${list.length} ${heading}`}
-      </h2>
+      <Heading
+        title={q ? `${list.length} results for “${q}”` : `${list.length} ${heading}`}
+        kicker={q ? "Search" : "Everything on ReelShorts"}
+      />
       {list.length === 0 && <p className="mt-6 text-cream/50">Nothing matches that yet. Try a genre like revenge or billionaire.</p>}
       <ol className="mt-4 grid gap-x-8 gap-y-5 lg:grid-cols-2">
         {list.map((s, i) => (

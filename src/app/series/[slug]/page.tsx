@@ -8,6 +8,7 @@ import { EpisodeList } from "@/components/EpisodeList";
 import { ScrollRow } from "@/components/ScrollRow";
 import { SeriesCard } from "@/components/SeriesCard";
 import { EyeIcon } from "@/components/icons";
+import { Heading } from "@/components/Heading";
 
 export const dynamicParams = false;
 
@@ -66,9 +67,8 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
       </section>
 
       <section className="mx-auto mt-10 max-w-4xl px-4 md:px-8">
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">Episodes</h2>
-          <span className="text-xs text-cream/50">{freeCount} free · locked ones unlock soon</span>
+        <div className="mb-4">
+          <Heading title="Episodes" kicker={`${freeCount} free · locked ones unlock soon`} />
         </div>
         <EpisodeList slug={s.slug} episodes={s.episodes.map(({ number, title, synopsis, durationSec, free }) => ({ number, title, synopsis, durationSec, free }))} />
       </section>

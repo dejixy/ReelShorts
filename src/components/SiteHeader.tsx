@@ -13,13 +13,13 @@ export const NAV = [
   { href: "/my-list", label: "Saved" },
 ];
 
-// Wordmark: "Reel" upright, "Shorts" in italic, closed by a crimson full stop.
+// Wordmark: "Reel" in heavy Bodoni, "Shorts" in light Bodoni, closed by a crimson full stop.
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   const text = size === "lg" ? "text-4xl" : "text-[1.65rem]";
   return (
     <Link href="/" className={`t-display flex items-baseline leading-none ${text}`} aria-label={SITE_NAME}>
-      <span>Reel</span>
-      <span className="t-hook leading-none">Shorts</span>
+      <span className="font-bold">Reel</span>
+      <span className="font-normal">Shorts</span>
       <span className="ml-[0.08em] inline-block h-[0.18em] w-[0.18em] bg-accent" aria-hidden />
     </Link>
   );

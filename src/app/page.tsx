@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   byGenre,
   featured,
@@ -17,7 +16,7 @@ import { ScrollRow } from "@/components/ScrollRow";
 import { SeriesCard } from "@/components/SeriesCard";
 import { HookRow } from "@/components/HookRow";
 import { TheChart } from "@/components/TheChart";
-import { ChevronRight } from "@/components/icons";
+import { Heading } from "@/components/Heading";
 
 export default function Home() {
   const hero = featured();
@@ -39,16 +38,8 @@ export default function Home() {
 
       <HookRow items={[...trending(), ...recommended()].filter((s, i, a) => a.indexOf(s) === i).slice(0, 6)} />
 
-      <section className="mx-auto mt-12 max-w-7xl px-4 md:px-8">
-        <div className="flex items-end justify-between">
-          <div>
-            <h2 className="t-display text-[1.75rem] md:text-[2.25rem]">The Chart</h2>
-            <p className="mt-1 text-xs text-cream/50 md:text-sm">Today&apos;s most watched, and who&apos;s climbing</p>
-          </div>
-          <Link href="/chart" className="flex items-center text-xs font-semibold text-accent hover:underline md:text-sm">
-            Full chart <ChevronRight className="h-4 w-4" />
-          </Link>
-        </div>
+      <section className="mx-auto mt-14 max-w-7xl px-4 md:px-8">
+        <Heading title="The Chart" kicker="Today's most watched, and who's climbing" href="/chart" linkLabel="Full chart" />
         <div className="mt-3">
           <TheChart items={top10().slice(0, 6)} compact />
         </div>
