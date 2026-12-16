@@ -49,18 +49,32 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-box">
-        {/* adire ground + the active series' colour bleeding in */}
+      <div className="relative overflow-hidden bg-[#040507] ring-1 ring-white/[0.06] md:rounded-box">
+        {/* Night set: the pick's own still, graded cold and fading into black,
+            lit from behind the card stack by a low crimson glow. */}
         {s.poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={s.slug} src={s.poster} alt="" className="animate-rise absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-3xl" />
+          <img
+            key={s.slug}
+            src={s.poster}
+            alt=""
+            className="animate-rise absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 [mask-image:linear-gradient(to_bottom,black_10%,transparent_75%)] md:w-[62%] md:[mask-image:linear-gradient(to_left,black_25%,transparent_95%)]"
+            style={{ objectPosition: s.posterFocus ?? "center 30%", filter: "grayscale(0.55) brightness(0.5) contrast(1.15) blur(1px)" }}
+          />
         )}
-        <div className="absolute inset-0 bg-[#0b0f16]/85" />
-        <div className="adire absolute inset-0 opacity-[0.05]" />
+        <div className="absolute inset-0 bg-[#0a1a33] opacity-35 mix-blend-multiply" />
         <div
-          className="absolute inset-0 transition-[background] duration-700"
-          style={{ background: `radial-gradient(ellipse at 78% 40%, ${s.palette[0]}99 0%, transparent 60%), linear-gradient(180deg, transparent 60%, #07090c 100%)` }}
+          className="absolute inset-0"
+          style={{
+            background: [
+              "radial-gradient(ellipse 45% 55% at 74% 62%, rgba(200,33,61,0.22), transparent 70%)",
+              "radial-gradient(ellipse 60% 50% at 10% 0%, rgba(140,165,210,0.07), transparent 70%)",
+              "radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.65) 100%)",
+              "linear-gradient(180deg, transparent 70%, #07090c 100%)",
+            ].join(", "),
+          }}
         />
+        <div className="grain absolute inset-0 opacity-25" />
 
         <div className="relative grid items-center gap-6 px-5 pb-8 pt-7 md:grid-cols-[1.1fr_1fr] md:gap-4 md:px-14 md:py-14">
           {/* Stack */}
