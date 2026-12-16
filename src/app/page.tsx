@@ -1,60 +1,60 @@
-import Link from "next/link";
-import { getAllSeries } from "@/lib/catalog";
-import { Header } from "@/components/Header";
-import { Poster } from "@/components/Poster";
+import {
+  byGenre,
+  featured,
+  getAllSeries,
+  newReleases,
+  originals,
+  rankOf,
+  recommended,
+  top10,
+  trending,
+} from "@/lib/catalog";
+import { HeroCarousel } from "@/components/HeroCarousel";
+import { GenreChips } from "@/components/GenreChips";
 import { ContinueWatching } from "@/components/ContinueWatching";
+import { ScrollRow } from "@/components/ScrollRow";
+import { SeriesCard } from "@/components/SeriesCard";
+import { Top10Row } from "@/components/Top10Row";
 
 export default function Home() {
-  const all = getAllSeries();
-  const featured = all.find((s) => s.status === "streaming") ?? all[0];
+  const hero = featured();
+  const ranks = Object.fromEntries(hero.map((s) => [s.slug, rankOf(s.slug)]));
 
   return (
-    <div className="mx-auto w-full max-w-5xl pb-16">
-      <Header />
+    <main className="pb-28 md:pb-16">
+      <HeroCarousel items={hero} ranks={ranks} />
 
-      {/* Featured series */}
-      <section className="grid items-center gap-6 px-4 pt-2 pb-8 sm:grid-cols-[minmax(0,260px)_1fr]">
-        <Link href={`/series/${featured.slug}`} className="mx-auto block w-56 sm:w-full">
-          <Poster series={featured} large />
-        </Link>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">New series</p>
-          <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">{featured.title}</h1>
-          <p className="mt-3 text-lg text-white/80">{featured.tagline}</p>
-          <p className="mt-2 text-sm text-white/50">
-            {featured.genres.join(" · ")} · {featured.episodes.length} episodes
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href={`/watch/${featured.slug}/1`}
-              className="rounded-full bg-accent px-6 py-3 font-bold text-black hover:brightness-110"
-            >
-              ▶ Watch Episode 1 free
-            </Link>
-            <Link
-              href={`/series/${featured.slug}`}
-              className="rounded-full bg-white/10 px-6 py-3 font-semibold hover:bg-white/15"
-            >
-              All episodes
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="mt-6">
+        <GenreChips />
+      </div>
 
-      <ContinueWatching
-        series={all.map((s) => ({ slug: s.slug, title: s.title, total: s.episodes.length }))}
-      />
+      <ContinueWatching all={getAllSeries()} />
 
-      <section id="all" className="px-4 pt-8">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white/60">All series</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {all.map((s) => (
-            <Link key={s.slug} href={`/series/${s.slug}`} className="transition hover:scale-[1.02]">
-              <Poster series={s} />
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
+      <ScrollRow title="Trending now" moreHref="/browse">
+        {trending().map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <Top10Row items={top10()} />
+
+      <ScrollRow title="New releases" moreHref="/browse">
+        {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="ReelShorts Originals" kicker="Only here">
+        {originals().map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
+      </ScrollRow>
+
+      <ScrollRow title="Top recommended" moreHref="/browse">
+        {recommended().map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="Sweet revenge" kicker="They had it coming" moreHref="/browse/revenge">
+        {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
+      </ScrollRow>
+
+      <ScrollRow title="Billionaire romance" kicker="Money can't buy this" moreHref="/browse/billionaire">
+        {byGenre("Billionaire").map((s) => <SeriesCard key={s.slug} series={s} showTags />)}
+      </ScrollRow>
+    </main>
   );
 }

@@ -3,14 +3,15 @@
 // Minimal event tracking for the pilot's key question:
 // do viewers finish episode 1 and come back for episode 2?
 // Events go to /api/events, which logs them (visible in Workers Logs).
-// Swap for PostHog, Plausible or Vercel Analytics custom events later.
+// Swap for PostHog, Plausible or similar later.
 
 export type TrackEvent =
   | "episode_start"
   | "episode_complete"
   | "episode_progress_50"
   | "next_episode_click"
-  | "locked_episode_view";
+  | "locked_episode_view"
+  | "my_list_add";
 
 export function track(event: TrackEvent, props: Record<string, string | number> = {}) {
   try {
@@ -28,24 +29,5 @@ export function track(event: TrackEvent, props: Record<string, string | number> 
     }
   } catch {
     // never let tracking break playback
-  }
-}
-
-export const PROGRESS_KEY = "rv:progress";
-const KEY = PROGRESS_KEY;
-
-export function saveProgress(slug: string, episode: number) {
-  try {
-    const all = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    all[slug] = { episode, at: Date.now() };
-    localStorage.setItem(KEY, JSON.stringify(all));
-  } catch {}
-}
-
-export function parseProgress(raw: string): Record<string, { episode: number; at: number }> {
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return {};
   }
 }

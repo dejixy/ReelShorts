@@ -1,11 +1,14 @@
 // Catalog of series and episodes.
-// For now this is a static file. When real episodes exist, either keep editing
-// this file or swap `getAllSeries`/`getSeries` to read from a CMS or database.
+// Static for now. When real episodes exist, edit this file or swap the getters
+// below to read from a CMS or database.
+//
+// NOTE: `views`, `rank` and the extra series are demo data so the browsing UI
+// can be tested. Replace them with real numbers and real series before launch.
 
 export type VideoSource =
-  // Cloudflare Stream video id (preferred: adaptive HLS, thumbnails, analytics)
+  // Cloudflare Stream video id (adaptive HLS; paid, no free tier)
   | { kind: "stream"; uid: string }
-  // Any direct MP4/HLS URL, e.g. a public Cloudflare R2 object
+  // Any direct MP4/HLS URL, e.g. a public Cloudflare R2 object or /videos/... in /public
   | { kind: "url"; src: string }
   // No video yet: the player shows a timed placeholder so the flow can be tested
   | { kind: "placeholder" };
@@ -19,66 +22,259 @@ export type Episode = {
   video: VideoSource;
 };
 
+export type Motif = "ring" | "crown" | "rose" | "flame" | "moon" | "key" | "heart" | "mask" | "star";
+export type TitleFont = "serif" | "script" | "condensed" | "royal";
+
 export type Series = {
   slug: string;
   title: string;
   tagline: string;
   synopsis: string;
-  genres: string[];
-  status: "streaming" | "coming-soon";
-  // Two colours for the generated poster until real artwork exists
+  genres: Genre[];
+  tags: string[];
+  // Generated poster styling until real artwork exists
   palette: [string, string];
-  // Optional real poster image (9:16), e.g. /posters/lagos-vows.jpg
+  motif: Motif;
+  font: TitleFont;
+  // Optional real poster image (9:16), e.g. /posters/bride-price.jpg
   poster?: string;
+  views: number;
+  releasedAt: string; // ISO date, drives "New Releases"
+  original?: boolean; // ReelShorts Original
+  trending?: boolean;
+  recommended?: boolean;
   episodes: Episode[];
 };
 
+export const GENRES = [
+  "Revenge",
+  "Billionaire",
+  "Secret Identity",
+  "Contract Marriage",
+  "Family Drama",
+  "Second Chance",
+  "Underdog Rise",
+  "Thriller",
+  "Royalty",
+  "Comedy",
+] as const;
+export type Genre = (typeof GENRES)[number];
+
+export function genreSlug(g: string) {
+  return g.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+export function genreFromSlug(slug: string): Genre | undefined {
+  return GENRES.find((g) => genreSlug(g) === slug);
+}
+
 const ph = { kind: "placeholder" } as const;
+
+// Fills a series with generic placeholder episodes so every row is playable.
+function placeholderEpisodes(count: number, freeCount = 6): Episode[] {
+  return Array.from({ length: count }, (_, i) => ({
+    number: i + 1,
+    title: `Episode ${i + 1}`,
+    synopsis: "Placeholder episode. The story for this one is still being written.",
+    durationSec: 60 + ((i * 7) % 31),
+    free: i < freeCount,
+    video: ph,
+  }));
+}
 
 const series: Series[] = [
   {
-    slug: "lagos-vows",
-    title: "Lagos Vows",
-    tagline: "She planned the perfect wedding. Then she planned his downfall.",
+    slug: "bride-price",
+    title: "Bride Price",
+    tagline: "Jilted at her own introduction. Hired to plan his wedding. Ready to take it all back.",
     synopsis:
-      "Adaeze is Lagos's most sought-after wedding planner. Three weeks before her own wedding, she finds out her fiancé Tunde and her best friend have been stealing from her business. She smiles, says nothing, and starts planning a very different kind of event.",
-    genres: ["Romance", "Revenge", "Drama"],
-    status: "streaming",
-    palette: ["#7c1d3f", "#f59e0b"],
+      "Humiliated at her own engagement when her fiancé chooses her best friend, Lagos wedding planner Ada takes the job of planning their wedding, and uses every guest list, contract and slideshow to take back the company they stole.",
+    genres: ["Revenge", "Billionaire", "Second Chance"],
+    tags: ["owambe", "lagos", "enemiestolovers", "weddingplanner"],
+    palette: ["#0f5132", "#d4a017"],
+    motif: "ring",
+    font: "serif",
+    views: 2_400_000,
+    releasedAt: "2026-12-15",
+    original: true,
+    trending: true,
     episodes: [
-      { number: 1, title: "The Proposal", synopsis: "A dream proposal on Lekki beach, and a bank alert that does not add up.", durationSec: 75, free: true, video: ph },
-      { number: 2, title: "Receipts", synopsis: "Adaeze finds the second phone, and the name saved on it.", durationSec: 80, free: true, video: ph },
-      { number: 3, title: "Best Friend", synopsis: "Kemi helps pick the aso-ebi, and Adaeze watches every move she makes.", durationSec: 70, free: true, video: ph },
-      { number: 4, title: "The Stranger", synopsis: "A quiet accountant named Femi offers to help, for reasons of his own.", durationSec: 85, free: true, video: ph },
-      { number: 5, title: "Engagement Party", synopsis: "Toasts, jollof and a secret recording that nobody knows exists.", durationSec: 90, free: true, video: ph },
-      { number: 6, title: "Cracks", synopsis: "Tunde's mother arrives early and senses something is wrong.", durationSec: 75, free: true, video: ph },
-      { number: 7, title: "The Ledger", synopsis: "Femi uncovers how deep the theft goes, and who else is involved.", durationSec: 80, free: true, video: ph },
-      { number: 8, title: "Cold Feet", synopsis: "Adaeze nearly gives up the plan, until Kemi makes one mistake too many.", durationSec: 85, free: true, video: ph },
-      { number: 9, title: "Rehearsal Dinner", synopsis: "Every guest is in place, and every lie is about to surface.", durationSec: 90, free: false, video: ph },
-      { number: 10, title: "I Don't", synopsis: "The wedding of the year becomes the scandal of the year.", durationSec: 90, free: false, video: ph },
+      { number: 1, title: "The Introduction", synopsis: "At Ada's introduction ceremony, Mama Bakare rejects the bride price and Tobi announces he is marrying Kemi.", durationSec: 73, free: true, video: ph },
+      { number: 2, title: "Viral", synopsis: "The ceremony trends as #BridePriceBabe. Then Kemi calls to hire Ada to plan her wedding.", durationSec: 68, free: true, video: ph },
+      { number: 3, title: "The Contract", synopsis: "Ada walks into her old Lekki office as Kemi's employee, and meets Dayo, the wedding's cold sponsor.", durationSec: 72, free: true, video: ph },
+      { number: 4, title: "Seating Chart", synopsis: "Ada maps Kemi's vendors while Chidi copies the forged transfer file. Tobi corners Ada.", durationSec: 75, free: true, video: ph },
+      { number: 5, title: "Owambe", synopsis: "Kemi spills red wine on Ada in front of everyone. Dayo cuts in and asks her to dance.", durationSec: 80, free: true, video: ph },
+      { number: 6, title: "The Offer", synopsis: "Dayo reveals Tobi moved ₦2 billion out of his company, and proposes a partnership.", durationSec: 78, free: true, video: ph },
+      { number: 7, title: "Cold Feet", synopsis: "Ada walks away from Dayo. Kemi has Chidi arrested on a false charge.", durationSec: 74, free: true, video: ph },
+      { number: 8, title: "Aso Ebi", synopsis: "Ada pretends to give up. On Dayo's rooftop, they finally kiss.", durationSec: 82, free: true, video: ph },
+      { number: 9, title: "Rehearsal", synopsis: "Tobi offers to turn on Kemi if Ada takes him back, and Ada plays along.", durationSec: 85, free: false, video: ph },
+      { number: 10, title: "The Wedding", synopsis: "At the Eko Grand, the slideshow plays, and every lie comes out.", durationSec: 90, free: false, video: ph },
     ],
   },
   {
     slug: "the-billionaires-driver",
     title: "The Billionaire's Driver",
     tagline: "He drives her every day. She has no idea who he really is.",
-    synopsis:
-      "An heiress fires driver after driver until Obinna, who never flinches. What she does not know is that he is the son of the man her father ruined.",
-    genres: ["Romance", "Secret identity"],
-    status: "coming-soon",
+    synopsis: "An heiress fires driver after driver until Obinna, who never flinches. What she doesn't know is that he's the son of the man her father ruined.",
+    genres: ["Billionaire", "Secret Identity"],
+    tags: ["slowburn", "classdivide", "hiddenidentity"],
     palette: ["#0f172a", "#14b8a6"],
-    episodes: [],
+    motif: "key",
+    font: "condensed",
+    views: 1_850_000,
+    releasedAt: "2026-12-10",
+    trending: true,
+    recommended: true,
+    episodes: placeholderEpisodes(12),
   },
   {
     slug: "second-wife",
     title: "Second Wife",
     tagline: "The new wife moved in. The first wife moved her pieces.",
-    synopsis:
-      "When Chief brings home a young second wife, Mama Ngozi refuses to fight her. Instead she makes her an ally, and together they come for him.",
-    genres: ["Family drama", "Revenge"],
-    status: "coming-soon",
+    synopsis: "When Chief brings home a young second wife, Mama Ngozi refuses to fight her. Instead she makes her an ally, and together they come for him.",
+    genres: ["Family Drama", "Revenge"],
+    tags: ["polygamy", "karmapayback", "strongwomen"],
     palette: ["#3b0764", "#ec4899"],
-    episodes: [],
+    motif: "mask",
+    font: "serif",
+    views: 3_100_000,
+    releasedAt: "2026-11-20",
+    original: true,
+    trending: true,
+    episodes: placeholderEpisodes(10),
+  },
+  {
+    slug: "the-ceos-fake-fiancee",
+    title: "The CEO's Fake Fiancée",
+    tagline: "Six months. One contract. Absolutely no feelings.",
+    synopsis: "A broke nurse signs a contract to play a billionaire's fiancée for his dying grandmother. The contract has rules. They break every one.",
+    genres: ["Contract Marriage", "Billionaire"],
+    tags: ["fakedating", "grumpysunshine", "contractlovers"],
+    palette: ["#7f1d1d", "#fbbf24"],
+    motif: "heart",
+    font: "script",
+    views: 4_600_000,
+    releasedAt: "2026-10-30",
+    recommended: true,
+    episodes: placeholderEpisodes(14),
+  },
+  {
+    slug: "return-of-the-disowned-son",
+    title: "Return of the Disowned Son",
+    tagline: "They threw him out with nothing. He came back owning the building.",
+    synopsis: "Cut off by his family for marrying for love, Femi returns ten years later as the investor they're begging to save the family business.",
+    genres: ["Underdog Rise", "Revenge", "Family Drama"],
+    tags: ["karmapayback", "allTooLate", "comeback"],
+    palette: ["#1c1917", "#f97316"],
+    motif: "flame",
+    font: "condensed",
+    views: 2_950_000,
+    releasedAt: "2026-11-05",
+    trending: true,
+    episodes: placeholderEpisodes(12),
+  },
+  {
+    slug: "the-prince-next-door",
+    title: "The Prince Next Door",
+    tagline: "Her noisy new neighbour is heir to a throne. He forgot to mention it.",
+    synopsis: "Zainab thinks the man in the flat next door is a jobless musician. He's actually a crown prince hiding from an arranged marriage.",
+    genres: ["Royalty", "Secret Identity", "Comedy"],
+    tags: ["royalromance", "neighbours", "arrangedmarriage"],
+    palette: ["#1e1b4b", "#a78bfa"],
+    motif: "crown",
+    font: "royal",
+    views: 980_000,
+    releasedAt: "2026-12-12",
+    original: true,
+    recommended: true,
+    episodes: placeholderEpisodes(10),
+  },
+  {
+    slug: "ten-years-too-late",
+    title: "Ten Years Too Late",
+    tagline: "He left for London and promised to come back. He did, on her wedding day.",
+    synopsis: "Ten years after he vanished, Kunle walks into Funmi's wedding with the letter he never sent. Now she has to choose.",
+    genres: ["Second Chance"],
+    tags: ["firstlove", "lovetriangle", "diaspora"],
+    palette: ["#172554", "#60a5fa"],
+    motif: "moon",
+    font: "script",
+    views: 1_320_000,
+    releasedAt: "2026-12-08",
+    recommended: true,
+    episodes: placeholderEpisodes(8),
+  },
+  {
+    slug: "queen-of-the-market",
+    title: "Queen of the Market",
+    tagline: "From one tray of akara to the richest woman in Balogun.",
+    synopsis: "When her husband's family seizes everything after his death, Iya Bose starts over with one tray of akara, and a list of everyone who wronged her.",
+    genres: ["Underdog Rise", "Family Drama"],
+    tags: ["ragstoriches", "widow", "business"],
+    palette: ["#422006", "#eab308"],
+    motif: "star",
+    font: "royal",
+    views: 2_210_000,
+    releasedAt: "2026-11-12",
+    episodes: placeholderEpisodes(12),
+  },
+  {
+    slug: "midnight-in-abuja",
+    title: "Midnight in Abuja",
+    tagline: "One wrong hotel room. One dead senator. One night to clear her name.",
+    synopsis: "A journalist wakes up in the wrong suite next to a body, and the only person who believes her is the detective who arrested her brother.",
+    genres: ["Thriller"],
+    tags: ["mystery", "framed", "enemiestolovers"],
+    palette: ["#020617", "#ef4444"],
+    motif: "key",
+    font: "condensed",
+    views: 760_000,
+    releasedAt: "2026-12-14",
+    original: true,
+    episodes: placeholderEpisodes(10),
+  },
+  {
+    slug: "married-to-my-rivals-brother",
+    title: "Married to My Rival's Brother",
+    tagline: "The fastest way to ruin her? Become her sister-in-law.",
+    synopsis: "Nneka marries the quiet younger brother of the woman who stole her career. It was meant to be strategy. It turns into something else.",
+    genres: ["Contract Marriage", "Revenge"],
+    tags: ["marriageofconvenience", "rivals", "slowburn"],
+    palette: ["#4a044e", "#f472b6"],
+    motif: "rose",
+    font: "serif",
+    views: 1_640_000,
+    releasedAt: "2026-11-28",
+    trending: true,
+    episodes: placeholderEpisodes(12),
+  },
+  {
+    slug: "the-twin-who-stayed",
+    title: "The Twin Who Stayed",
+    tagline: "Her sister vanished. She took her place. Nobody noticed, except him.",
+    synopsis: "After her rich twin disappears, Kamsi steps into her life to find out what happened, and her sister's husband starts falling for the wrong woman.",
+    genres: ["Secret Identity", "Thriller"],
+    tags: ["twins", "identityswap", "mystery"],
+    palette: ["#083344", "#22d3ee"],
+    motif: "mask",
+    font: "serif",
+    views: 1_090_000,
+    releasedAt: "2026-12-05",
+    recommended: true,
+    episodes: placeholderEpisodes(10),
+  },
+  {
+    slug: "landlords-daughter",
+    title: "The Landlord's Daughter",
+    tagline: "He's three months behind on rent. She's the one sent to collect.",
+    synopsis: "A strict landlord sends his daughter to evict the broke comedian in Flat 4. He makes her laugh instead. Her father is not amused.",
+    genres: ["Comedy", "Second Chance"],
+    tags: ["romcom", "lagoslife", "opposites"],
+    palette: ["#14532d", "#a3e635"],
+    motif: "heart",
+    font: "script",
+    views: 540_000,
+    releasedAt: "2026-12-13",
+    episodes: placeholderEpisodes(8),
   },
 ];
 
@@ -99,8 +295,53 @@ export function getEpisode(slug: string, number: number) {
   return { series: s, episode, next, prev };
 }
 
+// ---------- Curated lists for the home page ----------
+
+export function featured(): Series[] {
+  const lead = getSeries("bride-price")!;
+  return [lead, ...series.filter((s) => s !== lead && (s.original || s.trending)).slice(0, 5)];
+}
+export function trending() {
+  return series.filter((s) => s.trending);
+}
+export function newReleases() {
+  return [...series].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt)).slice(0, 10);
+}
+export function top10() {
+  return [...series].sort((a, b) => b.views - a.views).slice(0, 10);
+}
+export function recommended() {
+  return series.filter((s) => s.recommended);
+}
+export function originals() {
+  return series.filter((s) => s.original);
+}
+export function byGenre(g: Genre) {
+  return series.filter((s) => s.genres.includes(g)).sort((a, b) => b.views - a.views);
+}
+export function rankOf(slug: string) {
+  const i = top10().findIndex((s) => s.slug === slug);
+  return i === -1 ? null : i + 1;
+}
+export function isNew(s: Series) {
+  return newReleases().slice(0, 4).includes(s);
+}
+export function similar(s: Series) {
+  return series
+    .filter((o) => o !== s && o.genres.some((g) => s.genres.includes(g)))
+    .slice(0, 10);
+}
+
+// ---------- Formatting ----------
+
 export function formatDuration(sec: number) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+export function formatViews(n: number) {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (n >= 1_000) return `${Math.round(n / 1_000)}K`;
+  return String(n);
 }

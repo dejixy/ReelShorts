@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDuration, getAllSeries, getSeries } from "@/lib/catalog";
-import { Header } from "@/components/Header";
+import { formatViews, getAllSeries, getSeries, rankOf, similar } from "@/lib/catalog";
 import { Poster } from "@/components/Poster";
+import { PlayButton } from "@/components/PlayButton";
+import { MyListButton } from "@/components/MyListButton";
+import { EpisodeGrid } from "@/components/EpisodeGrid";
+import { ScrollRow } from "@/components/ScrollRow";
+import { SeriesCard } from "@/components/SeriesCard";
+import { EyeIcon } from "@/components/icons";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllSeries().map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/series/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const s = getSeries(slug);
+  const s = getSeries((await params).slug);
   if (!s) return {};
   return { title: s.title, description: s.tagline, openGraph: { title: s.title, description: s.tagline } };
 }
@@ -20,67 +25,58 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const { slug } = await params;
   const s = getSeries(slug);
   if (!s) notFound();
+  const rank = rankOf(s.slug);
+  const freeCount = s.episodes.filter((e) => e.free).length;
 
   return (
-    <div className="mx-auto w-full max-w-3xl pb-16">
-      <Header />
-      <section className="grid gap-6 px-4 pt-2 sm:grid-cols-[220px_1fr]">
-        <div className="mx-auto w-48 sm:w-full">
-          <Poster series={s} large />
-        </div>
-        <div>
-          <h1 className="text-3xl font-black tracking-tight">{s.title}</h1>
-          <p className="mt-2 text-white/80">{s.tagline}</p>
-          <p className="mt-1 text-sm text-white/50">{s.genres.join(" · ")}</p>
-          <p className="mt-4 text-sm leading-relaxed text-white/70">{s.synopsis}</p>
-          {s.episodes.length > 0 && (
-            <Link
-              href={`/watch/${s.slug}/1`}
-              className="mt-5 inline-block rounded-full bg-accent px-6 py-3 font-bold text-black hover:brightness-110"
-            >
-              ▶ Start watching
-            </Link>
-          )}
+    <main className="pb-28 md:pb-16">
+      <section className="relative -mt-14 overflow-hidden pt-16 md:-mt-16 md:pt-24">
+        <div
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(ellipse at 25% 20%, ${s.palette[0]} 0%, transparent 60%), radial-gradient(ellipse at 90% 60%, ${s.palette[1]}30, transparent 55%)` }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
+
+        <div className="relative mx-auto grid max-w-5xl gap-6 px-4 md:grid-cols-[260px_1fr] md:gap-10 md:px-8">
+          <Poster series={s} size="lg" className="mx-auto w-44 ring-1 ring-white/10 md:w-full" />
+          <div className="text-center md:pt-6 md:text-left">
+            {s.original && <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">ReelShorts Original</p>}
+            <h1 className="mt-1 text-3xl font-black tracking-tight md:text-5xl">{s.title}</h1>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-white/60 md:justify-start">
+              {rank && <span className="font-bold text-accent">#{rank} today</span>}
+              <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)} views</span>
+              <span>{s.episodes.length} episodes</span>
+              <span>{freeCount} free</span>
+            </div>
+            <div className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-3 md:mx-0">
+              <PlayButton slug={s.slug} total={s.episodes.length} />
+              <MyListButton slug={s.slug} />
+            </div>
+            <p className="mt-4 text-lg font-medium text-white/90">{s.tagline}</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/60">{s.synopsis}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-1.5 md:justify-start">
+              {s.genres.map((g) => (
+                <span key={g} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/80">{g}</span>
+              ))}
+              {s.tags.map((t) => (
+                <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/50">#{t}</span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="px-4 pt-8">
-        {s.episodes.length === 0 ? (
-          <p className="rounded-xl bg-white/5 p-6 text-center text-white/60">
-            Episodes are in production. Check back soon.
-          </p>
-        ) : (
-          <>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white/60">
-              {s.episodes.length} episodes
-            </h2>
-            <ol className="divide-y divide-white/5 overflow-hidden rounded-xl bg-white/5">
-              {s.episodes.map((e) => (
-                <li key={e.number}>
-                  <Link
-                    href={`/watch/${s.slug}/${e.number}`}
-                    className="flex items-center gap-4 p-4 hover:bg-white/5"
-                  >
-                    <span className="w-8 text-center text-2xl font-black text-white/30">{e.number}</span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate font-semibold">{e.title}</span>
-                        {!e.free && (
-                          <span className="shrink-0 rounded bg-accent/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-accent">
-                            Premium
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 line-clamp-2 text-sm text-white/55">{e.synopsis}</p>
-                    </div>
-                    <span className="shrink-0 font-mono text-xs text-white/40">{formatDuration(e.durationSec)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
+      <section className="mx-auto mt-10 max-w-5xl px-4 md:px-8">
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 className="text-lg font-bold md:text-xl">Episodes</h2>
+          <span className="text-xs text-white/50">1 to {s.episodes.length}</span>
+        </div>
+        <EpisodeGrid slug={s.slug} episodes={s.episodes.map(({ number, title, free }) => ({ number, title, free }))} />
       </section>
-    </div>
+
+      <ScrollRow title="More like this">
+        {similar(s).map((o) => <SeriesCard key={o.slug} series={o} />)}
+      </ScrollRow>
+    </main>
   );
 }

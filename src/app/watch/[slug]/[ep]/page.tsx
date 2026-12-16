@@ -4,6 +4,8 @@ import { getAllSeries, getEpisode } from "@/lib/catalog";
 import { resolveVideo } from "@/lib/video";
 import { Player } from "@/components/Player";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllSeries().flatMap((s) =>
     s.episodes.map((e) => ({ slug: s.slug, ep: String(e.number) })),
@@ -40,6 +42,7 @@ export default async function WatchPage({ params }: PageProps<"/watch/[slug]/[ep
         free: episode.free,
       }}
       totalEpisodes={series.episodes.length}
+      episodes={series.episodes.map(({ number, title, free }) => ({ number, title, free }))}
       video={resolveVideo(episode.video)}
       next={next ? { number: next.number, title: next.title } : null}
       prevNumber={prev?.number ?? null}

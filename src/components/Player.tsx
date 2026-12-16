@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolvedVideo } from "@/lib/video";
-import { saveProgress, track } from "@/lib/track";
+import { track } from "@/lib/track";
+import { markStarted, markWatched } from "@/lib/store";
+import { MyListButton } from "./MyListButton";
+import { EpisodeGrid } from "./EpisodeGrid";
+import { ChevronLeft, GridIcon, PlayIcon, ShareIcon, VolumeIcon } from "./icons";
 
 type Props = {
   seriesSlug: string;
@@ -12,6 +16,7 @@ type Props = {
   palette: [string, string];
   episode: { number: number; title: string; synopsis: string; durationSec: number; free: boolean };
   totalEpisodes: number;
+  episodes: { number: number; title: string; free: boolean }[];
   video: ResolvedVideo;
   next: { number: number; title: string } | null;
   prevNumber: number | null;
@@ -25,6 +30,7 @@ export function Player({
   palette,
   episode,
   totalEpisodes,
+  episodes,
   video,
   next,
   prevNumber,
@@ -38,6 +44,8 @@ export function Player({
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(AUTOPLAY_SECONDS);
   const [needsTap, setNeedsTap] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [copied, setCopied] = useState(false);
   const firedHalf = useRef(false);
   const finish = () => {
     setCountdown(AUTOPLAY_SECONDS);
@@ -152,7 +160,7 @@ export function Player({
   useEffect(() => {
     if (playing && !started.current) {
       started.current = true;
-      saveProgress(seriesSlug, episode.number);
+      markStarted(seriesSlug, episode.number);
       track("episode_start", epProps);
     }
     if (!firedHalf.current && duration > 0 && time / duration >= 0.5) {
@@ -163,7 +171,9 @@ export function Player({
   }, [playing, time, duration]);
 
   useEffect(() => {
-    if (ended) track("episode_complete", epProps);
+    if (!ended) return;
+    track("episode_complete", epProps);
+    markWatched(seriesSlug, episode.number);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ended]);
 
@@ -183,7 +193,7 @@ export function Player({
   const navLock = useRef(false);
   const navigate = useCallback(
     (dir: 1 | -1) => {
-      if (navLock.current) return;
+      if (navLock.current || sheet) return;
       const target = dir === 1 ? next?.number : prevNumber;
       if (!target) return;
       navLock.current = true;
@@ -192,7 +202,7 @@ export function Player({
       setTimeout(() => (navLock.current = false), 800);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [next, prevNumber, goTo],
+    [next, prevNumber, goTo, sheet],
   );
 
   const setMutedBoth = (m: boolean) => {
@@ -254,7 +264,7 @@ export function Player({
                 style={{ background: `radial-gradient(circle at 40% 35%, ${b}, transparent 50%)` }}
               />
               {!locked && (
-                <div className="absolute inset-x-0 top-1/3 px-8 text-center">
+                <div className="absolute inset-x-0 top-[20%] px-8 text-center">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/50">
                     Placeholder episode
                   </p>
@@ -284,10 +294,10 @@ export function Player({
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent p-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <Link
             href={`/series/${seriesSlug}`}
-            className="pointer-events-auto rounded-full bg-black/40 px-3 py-1.5 text-sm backdrop-blur"
+            className="pointer-events-auto grid h-9 w-9 place-items-center rounded-full bg-black/40 backdrop-blur"
             aria-label="Back to series"
           >
-            ←
+            <ChevronLeft />
           </Link>
           <div className="min-w-0">
             <div className="truncate text-sm font-bold">{seriesTitle}</div>
@@ -301,10 +311,10 @@ export function Player({
         {!playing && !ended && !locked && (
           <button
             onClick={toggle}
-            className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-3xl backdrop-blur"
+            className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/70 bg-black/40 backdrop-blur"
             aria-label="Play"
           >
-            ▶
+            <PlayIcon className="ml-1 h-8 w-8" />
           </button>
         )}
 
@@ -318,23 +328,36 @@ export function Player({
         )}
 
         {/* Right rail */}
-        <div className="absolute bottom-28 right-3 flex flex-col items-center gap-4">
+        <div className="absolute bottom-32 right-2 flex flex-col items-center gap-5 text-white drop-shadow-lg">
+          <MyListButton slug={seriesSlug} variant="icon" className="flex flex-col items-center gap-1" />
+          <button onClick={() => { pause(); setSheet(true); }} className="flex flex-col items-center gap-1" aria-label="Episodes">
+            <GridIcon className="h-6 w-6" />
+            <span className="text-[10px] font-semibold">Episodes</span>
+          </button>
           {!isPlaceholder && !locked && (
-            <button
-              onClick={() => setMutedBoth(!muted)}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-lg backdrop-blur"
-              aria-label={muted ? "Unmute" : "Mute"}
-            >
-              {muted ? "🔇" : "🔊"}
+            <button onClick={() => setMutedBoth(!muted)} className="flex flex-col items-center gap-1" aria-label={muted ? "Unmute" : "Mute"}>
+              <VolumeIcon muted={muted} className="h-6 w-6" />
+              <span className="text-[10px] font-semibold">{muted ? "Muted" : "Sound"}</span>
             </button>
           )}
-          <Link
-            href={`/series/${seriesSlug}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-lg backdrop-blur"
-            aria-label="All episodes"
+          <button
+            onClick={async () => {
+              const url = `${location.origin}/watch/${seriesSlug}/${episode.number}`;
+              try {
+                if (navigator.share) await navigator.share({ title: seriesTitle, url });
+                else {
+                  await navigator.clipboard.writeText(url);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }
+              } catch {}
+            }}
+            className="flex flex-col items-center gap-1"
+            aria-label="Share"
           >
-            ☰
-          </Link>
+            <ShareIcon className="h-6 w-6" />
+            <span className="text-[10px] font-semibold">{copied ? "Copied" : "Share"}</span>
+          </button>
         </div>
 
         {/* Bottom info + progress */}
@@ -367,7 +390,7 @@ export function Player({
                     track("next_episode_click", { ...epProps, via: "button" });
                     goTo(next.number);
                   }}
-                  className="rounded-full bg-accent px-8 py-3 font-bold text-black"
+                  className="rounded-full bg-accent px-8 py-3 font-bold text-white"
                 >
                   ▶ Play now
                 </button>
@@ -379,7 +402,7 @@ export function Player({
               <>
                 <p className="text-2xl font-black">You finished {seriesTitle}</p>
                 <p className="text-white/60">New series drop soon.</p>
-                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-black">
+                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-white">
                   Browse more
                 </Link>
               </>
@@ -400,6 +423,22 @@ export function Player({
                 Back to Episode {prevNumber}
               </button>
             )}
+          </div>
+        )}
+        {/* Episodes sheet */}
+        {sheet && (
+          <div className="absolute inset-0 z-30 flex items-end bg-black/60" onClick={() => setSheet(false)}>
+            <div
+              className="animate-sheet max-h-[70%] w-full overflow-y-auto rounded-t-2xl bg-zinc-900 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20" />
+              <div className="mb-4 flex items-baseline justify-between">
+                <h2 className="text-lg font-bold">{seriesTitle}</h2>
+                <span className="text-xs text-white/50">{totalEpisodes} episodes</span>
+              </div>
+              <EpisodeGrid slug={seriesSlug} episodes={episodes} current={episode.number} onPick={() => setSheet(false)} compact />
+            </div>
           </div>
         )}
       </div>
