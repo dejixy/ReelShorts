@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllSeries, getEpisode } from "@/lib/catalog";
+import { episodeName, getAllSeries, getEpisode } from "@/lib/catalog";
 import { resolveVideo } from "@/lib/video";
 import { Player } from "@/components/Player";
 
@@ -20,8 +20,8 @@ async function load(params: PageProps<"/watch/[slug]/[ep]">["params"]) {
 export async function generateMetadata({ params }: PageProps<"/watch/[slug]/[ep]">): Promise<Metadata> {
   const data = await load(params);
   if (!data) return {};
-  const title = `${data.series.title} · Ep ${data.episode.number}: ${data.episode.title}`;
-  return { title, description: data.episode.synopsis, openGraph: { title, description: data.episode.synopsis } };
+  const title = `${data.series.title} · ${episodeName(data.episode)}`;
+  return { title, description: data.episode.synopsis || data.series.tagline, openGraph: { title, description: data.episode.synopsis || data.series.tagline } };
 }
 
 export default async function WatchPage({ params }: PageProps<"/watch/[slug]/[ep]">) {

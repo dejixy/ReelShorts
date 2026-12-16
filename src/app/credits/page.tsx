@@ -26,9 +26,8 @@ export default function CreditsPage() {
     <main className="mx-auto max-w-3xl px-4 pb-6 pt-6 md:px-8">
       <Heading as="h1" size="page" title="Photo credits" kicker="Thank you" />
       <p className="mt-3 text-sm text-cream/60">
-        Placeholder poster photos come from Unsplash and are free to use under the{" "}
-        <a href="https://unsplash.com/license" className="text-accent underline">Unsplash License</a>. They stand in
-        until each series has its own key art.
+        Placeholder posters from Unsplash, used under the{" "}
+        <a href="https://unsplash.com/license" className="text-accent underline">Unsplash License</a>.
       </p>
       <ul className="mt-6 divide-y divide-white/[0.07]">
         {CREDITS.map((c) => (

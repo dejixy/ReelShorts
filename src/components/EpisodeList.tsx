@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { formatDuration, type Episode } from "@/lib/catalog";
+import { formatDuration, isPlaceholderTitle, type Episode } from "@/lib/catalog";
 import { useProgress } from "@/lib/store";
 import { CheckIcon, LockIcon, PlayIcon } from "./icons";
 
@@ -33,7 +33,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className={`truncate font-bold ${seen ? "text-cream/50" : ""}`}>{e.title}</h3>
+                  <h3 className={`truncate font-semibold ${seen ? "text-cream/50" : ""}`}>{isPlaceholderTitle(e) ? `Episode ${e.number}` : e.title}</h3>
                   {isNext && (
                     <span className="badge shrink-0">
                       {p ? "Up next" : "Start here"}
@@ -45,7 +45,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-sm text-cream/55">{e.synopsis}</p>
+                {e.synopsis && <p className="mt-1 line-clamp-2 text-sm text-cream/55">{e.synopsis}</p>}
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
                 <span className="grid h-9 w-9 place-items-center rounded-full border border-cream/15 transition group-hover:border-accent group-hover:bg-accent group-hover:text-white">

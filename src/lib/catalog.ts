@@ -83,7 +83,7 @@ function placeholderEpisodes(count: number, freeCount = 6): Episode[] {
   return Array.from({ length: count }, (_, i) => ({
     number: i + 1,
     title: `Episode ${i + 1}`,
-    synopsis: "Placeholder episode. The story for this one is still being written.",
+    synopsis: "",
     durationSec: 60 + ((i * 7) % 31),
     free: i < freeCount,
     video: ph,
@@ -320,6 +320,14 @@ export function getEpisode(slug: string, number: number) {
   const next = s.episodes.find((e) => e.number === number + 1);
   const prev = s.episodes.find((e) => e.number === number - 1);
   return { series: s, episode, next, prev };
+}
+
+// "Ep 3: The Contract", or just "Episode 3" while the title is still a placeholder.
+export function isPlaceholderTitle(e: Pick<Episode, "number" | "title">) {
+  return e.title === `Episode ${e.number}`;
+}
+export function episodeName(e: Pick<Episode, "number" | "title">) {
+  return isPlaceholderTitle(e) ? `Episode ${e.number}` : `Ep ${e.number}: ${e.title}`;
 }
 
 // ---------- Curated lists for the home page ----------

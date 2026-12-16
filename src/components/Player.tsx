@@ -8,7 +8,8 @@ import { track } from "@/lib/track";
 import { markStarted, markWatched } from "@/lib/store";
 import { MyListButton } from "./MyListButton";
 import { EpisodeGrid } from "./EpisodeGrid";
-import { ChevronLeft, GridIcon, PlayIcon, ShareIcon, VolumeIcon } from "./icons";
+import { ChevronLeft, GridIcon, LockIcon, PlayIcon, ShareIcon, VolumeIcon } from "./icons";
+import { episodeName, isPlaceholderTitle } from "@/lib/catalog";
 
 type Props = {
   seriesSlug: string;
@@ -267,11 +268,11 @@ export function Player({
               />
               {!locked && (
                 <div className="absolute inset-x-0 top-[20%] px-8 text-center">
-                  <p className="t-label text-accent">
-                    Episode {episode.number}
-                  </p>
-                  <p className="t-display mt-3 break-words text-[clamp(2.25rem,10vw,3.25rem)]">{episode.title}</p>
-                  <p className="mt-4 text-xs text-cream/50">Video coming soon. Playback is simulated.</p>
+                  {!isPlaceholderTitle(episode) && (
+                    <p className="t-label mb-3 text-accent">Episode {episode.number}</p>
+                  )}
+                  <p className="t-display break-words text-[clamp(2.25rem,10vw,3.25rem)]">{episode.title}</p>
+                  <p className="mt-4 text-xs text-cream/45">Video coming soon</p>
                 </div>
               )}
             </div>
@@ -365,9 +366,9 @@ export function Player({
         {/* Bottom info + progress */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <h1 className="pr-14 text-lg font-bold leading-snug">
-            Ep {episode.number}: {episode.title}
+            {episodeName(episode)}
           </h1>
-          <p className="mt-1 line-clamp-2 pr-14 text-sm text-white/70">{episode.synopsis}</p>
+          {episode.synopsis && <p className="mt-1 line-clamp-2 pr-14 text-sm text-white/70">{episode.synopsis}</p>}
           {next && !locked && (
             <p className="mt-2 text-xs text-white/40">Swipe up for Episode {next.number}</p>
           )}
@@ -396,7 +397,7 @@ export function Player({
                 )}
                 <p className="t-label text-cream/50">Up next in {countdown}</p>
                 <p className="t-display text-4xl">
-                  Ep {next.number}: {next.title}
+                  {episodeName(next)}
                 </p>
                 <button
                   onClick={() => {
@@ -426,10 +427,10 @@ export function Player({
         {/* Locked / premium gate */}
         {locked && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/60 p-8 text-center backdrop-blur-md">
-            <span className="text-4xl">🔒</span>
-            <p className="t-display text-3xl">Ep {episode.number}: {episode.title}</p>
+            <LockIcon className="h-8 w-8 text-gold" />
+            <p className="t-display text-3xl">{episodeName(episode)}</p>
             <p className="max-w-xs text-white/70">
-              This is a premium episode. Unlocking is coming soon, so stay tuned for how the story ends.
+              Premium episode. Unlocking is coming soon.
             </p>
             {prevNumber && (
               <button onClick={() => goTo(prevNumber)} className="text-sm text-white/60 underline">
