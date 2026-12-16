@@ -58,7 +58,7 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
               <Poster series={s} size="sm" className="w-24 shrink-0 md:w-28" />
               <div className="min-w-0 py-1">
                 <h3 className="flex items-baseline gap-3 text-base font-semibold md:text-lg">
-                  <span className="t-display text-2xl tabular-nums text-accent">{i + 1}</span>
+                  <span className="text-lg font-light tabular-nums text-cream/35">{String(i + 1).padStart(2, "0")}</span>
                   <span className="line-clamp-2 group-hover:underline">{s.title}</span>
                 </h3>
                 <p className="t-hook mt-1.5 line-clamp-1 text-sm text-cream/55">{s.hook}</p>
