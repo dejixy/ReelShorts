@@ -29,6 +29,10 @@ export default function Home() {
         <GenreChips />
       </div>
 
+      <ScrollRow title="Fresh drops" kicker="New" moreHref="/browse">
+        {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
       <ContinueWatching all={getAllSeries()} />
 
       <ScrollRow title="Everybody's watching" kicker="Trending" moreHref="/browse">
@@ -43,10 +47,6 @@ export default function Home() {
           <TheChart items={top10().slice(0, 6)} compact />
         </div>
       </section>
-
-      <ScrollRow title="Fresh drops" kicker="New" moreHref="/browse">
-        {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
-      </ScrollRow>
 
       <ScrollRow title="They had it coming" kicker="Revenge" moreHref="/browse/revenge">
         {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} />)}

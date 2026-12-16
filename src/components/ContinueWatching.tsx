@@ -23,7 +23,7 @@ export function ContinueWatching({ all }: { all: Series[] }) {
   if (items.length === 0) return null;
 
   return (
-    <ScrollRow title="Finish what you started">
+    <ScrollRow title="Finish what you started" kicker="Continue">
       {items.map(({ s, ep, pct }) => (
         <Link key={s.slug} href={`/watch/${s.slug}/${ep}`} className="group block w-[30vw] max-w-[150px] shrink-0 snap-start md:w-[160px] md:max-w-none">
           <div className="relative overflow-hidden rounded-box">
