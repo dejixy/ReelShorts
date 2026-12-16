@@ -20,7 +20,7 @@ export function Poster({
 }) {
   const [a, b] = series.palette;
   // Title scales with the poster's own width (container query units)
-  const titleSize = "12cqw";
+  const titleSize = size === "lg" ? "9.5cqw" : "12cqw";
 
   return (
     <div

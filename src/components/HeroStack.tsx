@@ -140,13 +140,13 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
               Tonight&apos;s pick
               {rank && <span className="text-accent">· #{rank} on The Chart</span>}
             </p>
-            <h1 className="t-display mt-4 text-5xl md:text-7xl">
+            <h1 className="t-display mt-4 max-w-lg text-[2rem] font-medium tracking-[-0.02em] md:text-[3.5rem]">
               {s.title}
             </h1>
-            <blockquote className="t-hook mx-auto mt-4 max-w-md text-xl text-cream md:mx-0 md:text-2xl">
+            <blockquote className="mx-auto mt-4 max-w-md border-accent text-[15px] leading-relaxed text-cream/80 md:mx-0 md:border-l-2 md:pl-4 md:text-base">
               {s.hook}
             </blockquote>
-            <p className="mx-auto mt-3 hidden max-w-md text-sm text-cream/65 md:mx-0 md:block">{s.tagline}</p>
+            <p className="mx-auto mt-3 hidden max-w-md text-sm text-cream/50 md:mx-0 md:block">{s.tagline}</p>
             <div className="mt-3 flex items-center justify-center gap-2 text-xs text-cream/50 md:justify-start">
               <span>{s.genres.join(" / ")}</span>
               <span>·</span>
