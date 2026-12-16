@@ -9,7 +9,7 @@ export type VideoSource =
   // Cloudflare Stream video id (adaptive HLS; paid, no free tier)
   | { kind: "stream"; uid: string }
   // Any direct MP4/HLS URL, e.g. a public Cloudflare R2 object or /videos/... in /public
-  | { kind: "url"; src: string }
+  | { kind: "url"; src: string; poster?: string }
   // No video yet: the player shows a timed placeholder so the flow can be tested
   | { kind: "placeholder" };
 
@@ -274,7 +274,7 @@ const series: Series[] = [
     tagline: "He took everything in her first life. In her second, she's taking it back.",
     hook: "“I died on our anniversary. I woke up five years earlier.”",
     chartMove: 1,
-    synopsis: "Betrayed and killed by her husband and her sister, Claire wakes up five years in the past, the night before she met him. This time she knows every move he'll make.",
+    synopsis: "Betrayed and killed by her husband and her sister, Elena wakes up five years in the past, the day before she signs everything over to him. This time she knows every move he'll make.",
     genres: ["Rebirth", "Revenge", "Billionaire"],
     tags: ["secondlife", "betrayal", "karmapayback", "coldCEO"],
     palette: ["#131a26", "#5d6f8a"],
@@ -284,7 +284,23 @@ const series: Series[] = [
     original: true,
     trending: true,
     recommended: true,
-    episodes: placeholderEpisodes(16),
+    episodes: [
+      {
+        number: 1,
+        title: "The Anniversary",
+        synopsis: "On their fifth anniversary, Julian raises a toast to Elena. By the end of the night she's dead, and he's holding Vivian's hand. Then she opens her eyes five years earlier.",
+        durationSec: 40,
+        free: true,
+        cliffhanger: "“Ready to sign, my love?”",
+        // Static asset served by Workers (19 MiB, under the 25 MiB per-file limit)
+        video: {
+          kind: "url",
+          src: "/videos/reborn-to-ruin-him/ep1.mp4",
+          poster: "/videos/reborn-to-ruin-him/ep1-poster.jpg",
+        },
+      },
+      ...placeholderEpisodes(16).slice(1),
+    ],
   },
   {
     slug: "the-masked-heir",
