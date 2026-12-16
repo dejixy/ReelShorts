@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	"main": "custom-worker.js",
 	"name": "reelshorts",
 	"compatibility_date": "2026-12-14",
 	"compatibility_flags": [
@@ -9,7 +9,9 @@
 	],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Videos go through the worker so they can be served with byte ranges
+		"run_worker_first": ["/videos/*"]
 	},
 	"services": [
 		{
