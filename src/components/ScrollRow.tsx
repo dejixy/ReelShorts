@@ -35,14 +35,14 @@ export function ScrollRow({
         <button
           onClick={() => scroll(-1)}
           aria-label="Scroll left"
-          className="absolute left-1 top-1/3 hidden rounded-full bg-accent p-2 text-white opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute left-1 top-1/3 hidden rounded-full bg-black/70 p-2 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/90 group-hover/row:opacity-100 md:block"
         >
           <ChevronLeft />
         </button>
         <button
           onClick={() => scroll(1)}
           aria-label="Scroll right"
-          className="absolute right-1 top-1/3 hidden rounded-full bg-accent p-2 text-white opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute right-1 top-1/3 hidden rounded-full bg-black/70 p-2 text-white opacity-0 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/90 group-hover/row:opacity-100 md:block"
         >
           <ChevronRight />
         </button>
