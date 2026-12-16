@@ -21,9 +21,9 @@ export function SeriesCard({
         <Poster
           series={series}
           badge={badge}
-          className="transition duration-300 group-hover:-translate-y-1 group-hover:-rotate-1 group-hover:shadow-[6px_6px_0_var(--accent)]"
+          className="transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-12px_rgba(200,33,61,0.55)] group-hover:ring-1 group-hover:ring-white/15"
         />
-        <span className="pointer-events-none absolute bottom-3 right-3 hidden translate-y-2 items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-[#141019] opacity-0 transition duration-300 group-hover:-translate-y-1 group-hover:opacity-100 md:flex">
+        <span className="pointer-events-none absolute bottom-3 right-3 hidden translate-y-2 items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white opacity-0 transition duration-300 group-hover:-translate-y-1 group-hover:opacity-100 md:flex">
           <PlayIcon className="h-3 w-3" /> Ep 1
         </span>
       </div>

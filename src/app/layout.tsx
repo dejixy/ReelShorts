@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Big_Shoulders, Cinzel, Familjen_Grotesk, Great_Vibes, Playfair_Display } from "next/font/google";
+import { Bebas_Neue, Cinzel, Playfair_Display_SC, Familjen_Grotesk, Great_Vibes, Playfair_Display } from "next/font/google";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Ticker } from "@/components/Ticker";
@@ -10,7 +10,7 @@ import "./globals.css";
 
 // UI text and headlines
 const body = Familjen_Grotesk({ variable: "--font-body", subsets: ["latin"] });
-const display = Big_Shoulders({ variable: "--font-display", subsets: ["latin"], weight: ["700", "800", "900"] });
+const display = Playfair_Display_SC({ variable: "--font-display", subsets: ["latin"], weight: ["700", "900"] });
 // Poster title fonts
 const serif = Playfair_Display({ variable: "--font-serif", subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"] });
 const script = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400" });
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d0b1c",
+  themeColor: "#07090c",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

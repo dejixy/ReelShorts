@@ -24,7 +24,7 @@ export function ScrollRow({
     <section className="group/row relative mt-10 first:mt-4">
       <div className="mx-auto flex max-w-7xl items-end justify-between px-4 md:px-8">
         <div>
-          <h2 className="font-display text-[1.7rem] font-black uppercase leading-none tracking-tight md:text-4xl">{title}</h2>
+          <h2 className="font-display text-[1.6rem] font-bold leading-none tracking-tight md:text-[2.1rem]">{title}</h2>
           {kicker && <p className="mt-1 text-xs text-cream/50 md:text-sm">{kicker}</p>}
         </div>
         {moreHref && (
@@ -43,14 +43,14 @@ export function ScrollRow({
         <button
           onClick={() => scroll(-1)}
           aria-label="Scroll left"
-          className="absolute left-1 top-1/3 hidden rounded-full bg-accent p-2 text-[#141019] opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute left-1 top-1/3 hidden rounded-full bg-accent p-2 text-white opacity-0 transition group-hover/row:opacity-100 md:block"
         >
           <ChevronLeft />
         </button>
         <button
           onClick={() => scroll(1)}
           aria-label="Scroll right"
-          className="absolute right-1 top-1/3 hidden rounded-full bg-accent p-2 text-[#141019] opacity-0 transition group-hover/row:opacity-100 md:block"
+          className="absolute right-1 top-1/3 hidden rounded-full bg-accent p-2 text-white opacity-0 transition group-hover/row:opacity-100 md:block"
         >
           <ChevronRight />
         </button>

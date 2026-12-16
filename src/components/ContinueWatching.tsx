@@ -29,7 +29,7 @@ export function ContinueWatching({ all }: { all: Series[] }) {
           <div className="relative overflow-hidden rounded-xl">
             <Poster series={s} size="sm" />
             <div className="absolute inset-0 grid place-items-center">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-[#141019] backdrop-blur transition group-hover:scale-110">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-white backdrop-blur transition group-hover:scale-110">
                 <PlayIcon className="ml-0.5 h-5 w-5" />
               </span>
             </div>

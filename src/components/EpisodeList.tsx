@@ -35,7 +35,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
                 <div className="flex items-center gap-2">
                   <h3 className={`truncate font-bold ${seen ? "text-cream/50" : ""}`}>{e.title}</h3>
                   {isNext && (
-                    <span className="shrink-0 rounded-sm bg-accent px-1.5 font-display text-[11px] font-black uppercase leading-5 text-[#141019]">
+                    <span className="shrink-0 rounded-sm bg-accent px-1.5 font-display text-[11px] font-black uppercase leading-5 text-white">
                       {p ? "Up next" : "Start here"}
                     </span>
                   )}
@@ -48,7 +48,7 @@ export function EpisodeList({ slug, episodes }: { slug: string; episodes: Ep[] }
                 <p className="mt-0.5 line-clamp-2 text-sm text-cream/55">{e.synopsis}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
-                <span className="grid h-9 w-9 place-items-center rounded-full border border-cream/15 transition group-hover:border-accent group-hover:bg-accent group-hover:text-[#141019]">
+                <span className="grid h-9 w-9 place-items-center rounded-full border border-cream/15 transition group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                   {seen ? <CheckIcon className="h-4 w-4" /> : <PlayIcon className="ml-0.5 h-4 w-4" />}
                 </span>
                 <span className="font-mono text-[10px] text-cream/40">{formatDuration(e.durationSec)}</span>

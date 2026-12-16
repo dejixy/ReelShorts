@@ -18,6 +18,12 @@ const CREDITS: { slug: string; photographer: string }[] = [
   { slug: "married-to-my-rivals-brother", photographer: "De'Andre Bush" },
   { slug: "the-twin-who-stayed", photographer: "Lisa Marie Theck" },
   { slug: "landlords-daughter", photographer: "Andrew Itaga" },
+  { slug: "moonbound", photographer: "Julien Riedel" },
+  { slug: "the-vampire-kings-contract-bride", photographer: "Florian Olivo" },
+  { slug: "the-last-dragon-keeper", photographer: "Ghavam Cheraghali" },
+  { slug: "from-weakest-hunter-to-shadow-king", photographer: "Bradley Pelish" },
+  { slug: "reborn-to-ruin-him", photographer: "Tatsuya Moments" },
+  { slug: "the-masked-heir", photographer: "Sara Kurfeß" },
 ];
 
 export default function CreditsPage() {

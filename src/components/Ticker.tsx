@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 export type TickerItem = { label: string; text: string; href: string };
 
-// Danfo-yellow news strip: new drops and chart moves, like a bus-stop headline board.
+// Quiet news strip: new drops and chart moves.
 export function Ticker({ items }: { items: TickerItem[] }) {
   const pathname = usePathname();
   if (pathname !== "/") return null;
@@ -16,17 +16,17 @@ export function Ticker({ items }: { items: TickerItem[] }) {
           key={i}
           href={it.href}
           tabIndex={hidden ? -1 : 0}
-          className="flex shrink-0 items-center gap-2 px-5 font-display text-[15px] font-extrabold uppercase tracking-wide"
+          className="flex shrink-0 items-center gap-2.5 px-6 text-[13px] font-medium tracking-wide text-cream/70 hover:text-cream"
         >
-          <span className="rounded-sm bg-[#141019] px-1.5 py-0.5 text-[11px] text-accent">{it.label}</span>
+          <span className="rounded-sm bg-accent px-1.5 py-px text-[10px] font-bold uppercase tracking-wider text-white">{it.label}</span>
           <span>{it.text}</span>
-          <span className="pl-5 text-[#141019]/40">✦</span>
+          <span className="pl-6 text-cream/20">/</span>
         </Link>
       ))}
     </div>
   );
   return (
-    <div className="overflow-hidden bg-accent py-1.5 text-[#141019]">
+    <div className="overflow-hidden border-y border-white/5 bg-surface/70 py-2">
       <div className="animate-ticker flex w-max">
         {row(false)}
         {row(true)}

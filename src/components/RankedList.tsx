@@ -45,7 +45,7 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
 
   return (
     <section className="mx-auto mt-6 max-w-7xl px-4 md:px-8">
-      <h2 className="font-display text-[1.7rem] font-black uppercase leading-none md:text-4xl">
+      <h2 className="font-display text-[1.6rem] font-bold leading-none md:text-[2.1rem]">
         {q ? `${list.length} results for "${q}"` : `${list.length} ${heading}`}
       </h2>
       {list.length === 0 && <p className="mt-6 text-cream/50">Nothing matches that yet. Try a genre like revenge or billionaire.</p>}

@@ -17,7 +17,7 @@ export function PlayButton({ slug, total, className = "" }: { slug: string; tota
   return (
     <Link
       href={`/watch/${slug}/${ep}`}
-      className={`flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-bold text-[#141019] shadow-[0_4px_0_var(--hot)] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_2px_0_var(--hot)] ${className}`}
+      className={`flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-bold text-white shadow-[0_10px_30px_-10px_rgba(200,33,61,0.9)] transition hover:brightness-110 active:scale-[0.98] ${className}`}
     >
       <PlayIcon className="h-5 w-5" />
       {label}

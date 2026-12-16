@@ -13,13 +13,13 @@ export const NAV = [
   { href: "/my-list", label: "Saved" },
 ];
 
-// Wordmark: "REEL" in cream, "SHORTS" on a tilted danfo-yellow tag.
+// Wordmark: "REEL" in bone white, "SHORTS" on a crimson tag.
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
-  const text = size === "lg" ? "text-4xl" : "text-[1.65rem]";
+  const text = size === "lg" ? "text-3xl" : "text-[1.3rem]";
   return (
     <Link href="/" className={`flex items-center font-display font-black uppercase leading-none tracking-tight ${text}`} aria-label={SITE_NAME}>
       <span>Reel</span>
-      <span className="ml-0.5 inline-block -rotate-3 rounded-[3px] bg-accent px-1.5 pb-0.5 pt-1 text-[#141019] shadow-[2px_2px_0_var(--hot)]">
+      <span className="ml-1 inline-block rounded-[2px] bg-accent px-1.5 pb-0.5 pt-0.5 text-white">
         Shorts
       </span>
     </Link>

@@ -260,8 +260,9 @@ export function Player({
               style={{ background: `linear-gradient(170deg, ${a} 0%, #050505 60%, ${b} 150%)` }}
             >
               <div className="adire absolute inset-0 opacity-[0.06]" />
+              <div className="absolute inset-0 bg-[#0a1424]/55 mix-blend-multiply" />
               <div
-                className={`absolute -inset-1/3 opacity-40 blur-3xl ${playing ? "animate-drift" : ""}`}
+                className={`absolute -inset-1/3 opacity-25 blur-3xl ${playing ? "animate-drift" : ""}`}
                 style={{ background: `radial-gradient(circle at 40% 35%, ${b}, transparent 50%)` }}
               />
               {!locked && (
@@ -269,7 +270,7 @@ export function Player({
                   <p className="font-display text-sm font-black uppercase tracking-[0.3em] text-accent">
                     Episode {episode.number}
                   </p>
-                  <p className="mt-2 font-display text-5xl font-black uppercase leading-[0.85]">{episode.title}</p>
+                  <p className="mt-2 font-display text-[clamp(2rem,9vw,3rem)] font-black leading-[0.95] break-words text-balance">{episode.title}</p>
                   <p className="mt-4 text-xs text-cream/50">Video coming soon. Playback is simulated.</p>
                 </div>
               )}
@@ -389,7 +390,7 @@ export function Player({
                 {episode.cliffhanger && (
                   <>
                     <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-cream/50">Episode {episode.number} ended on</p>
-                    <p className="max-w-xs font-serif text-2xl italic leading-snug text-accent">{episode.cliffhanger}</p>
+                    <p className="max-w-xs font-serif text-2xl italic leading-snug text-cream">{episode.cliffhanger}</p>
                     <div className="my-2 h-px w-16 bg-cream/20" />
                   </>
                 )}
@@ -402,7 +403,7 @@ export function Player({
                     track("next_episode_click", { ...epProps, via: "button" });
                     goTo(next.number);
                   }}
-                  className="rounded-full bg-accent px-8 py-3 font-bold text-[#141019] shadow-[0_4px_0_var(--hot)]"
+                  className="rounded-full bg-accent px-8 py-3 font-bold text-white shadow-[0_10px_30px_-10px_rgba(200,33,61,0.9)]"
                 >
                   ▶ Play now
                 </button>
@@ -414,7 +415,7 @@ export function Player({
               <>
                 <p className="text-2xl font-black">You finished {seriesTitle}</p>
                 <p className="text-white/60">New series drop soon.</p>
-                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-[#141019] shadow-[0_4px_0_var(--hot)]">
+                <Link href="/" className="rounded-full bg-accent px-8 py-3 font-bold text-white shadow-[0_10px_30px_-10px_rgba(200,33,61,0.9)]">
                   Browse more
                 </Link>
               </>

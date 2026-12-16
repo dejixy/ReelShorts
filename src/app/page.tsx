@@ -33,7 +33,7 @@ export default function Home() {
 
       <ContinueWatching all={getAllSeries()} />
 
-      <ScrollRow title="Everybody's watching" kicker="The series Lagos can't stop talking about" moreHref="/browse">
+      <ScrollRow title="Everybody's watching" kicker="The series everyone's talking about" moreHref="/browse">
         {trending().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
@@ -42,7 +42,7 @@ export default function Home() {
       <section className="mx-auto mt-12 max-w-7xl px-4 md:px-8">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="font-display text-[1.7rem] font-black uppercase leading-none tracking-tight md:text-4xl">The Chart</h2>
+            <h2 className="font-display text-[1.6rem] font-bold leading-none tracking-tight md:text-[2.1rem]">The Chart</h2>
             <p className="mt-1 text-xs text-cream/50 md:text-sm">Today&apos;s most watched, and who&apos;s climbing</p>
           </div>
           <Link href="/chart" className="flex items-center text-xs font-semibold text-accent hover:underline md:text-sm">
@@ -66,7 +66,15 @@ export default function Home() {
         {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="Soft life, hard choices" kicker="Billionaires, contracts and secrets" moreHref="/browse/billionaire">
+      <ScrollRow title="After midnight" kicker="Wolves, vampires and the vows they break" moreHref="/browse/werewolf-and-vampire">
+        {byGenre("Werewolf & Vampire").map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="Other worlds" kicker="Dragons, hunters and second lives" moreHref="/browse/fantasy">
+        {byGenre("Fantasy").map((s) => <SeriesCard key={s.slug} series={s} />)}
+      </ScrollRow>
+
+      <ScrollRow title="Cold money" kicker="Billionaires, contracts and secrets" moreHref="/browse/billionaire">
         {byGenre("Billionaire").map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 

@@ -46,11 +46,13 @@ export function Poster({
             alt=""
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-            style={{ objectPosition: series.posterFocus ?? "center" }}
+            style={{ objectPosition: series.posterFocus ?? "center", filter: "saturate(0.72) contrast(1.08) brightness(0.88)" }}
           />
-          <div className="absolute inset-0 mix-blend-color opacity-25" style={{ background: a }} />
+          {/* cold grade: blue shadows plus a whisper of the series colour */}
+          <div className="absolute inset-0 bg-[#0a1a33] mix-blend-multiply opacity-40" />
+          <div className="absolute inset-0 mix-blend-color opacity-15" style={{ background: a }} />
           <div className="grain absolute inset-0 opacity-30" />
-          <div className="absolute inset-[6px] rounded-[3px] border border-cream/20" />
+          <div className="absolute inset-[6px] rounded-[3px] border border-white/10" />
         </>
       ) : (
         <>
@@ -75,7 +77,7 @@ export function Poster({
 
       {badge && <div className="absolute left-0 top-0">{badge}</div>}
       {series.original && !bare && (
-        <div className="absolute right-2.5 top-2.5 font-display text-[10px] font-black uppercase tracking-[0.2em] text-accent">
+        <div className="absolute right-2.5 top-2.5 text-[9px] font-semibold uppercase tracking-[0.25em] text-gold">
           Original
         </div>
       )}
@@ -101,7 +103,7 @@ export function Poster({
 
 export function Top10Badge({ rank }: { rank: number }) {
   return (
-    <div className="m-1.5 rounded-sm bg-accent px-1.5 py-0.5 font-display text-sm font-black leading-none text-[#141019] shadow-[2px_2px_0_#000]">
+    <div className="m-1.5 rounded-sm bg-accent px-1.5 py-0.5 text-xs font-bold leading-none text-white">
       #{rank}
     </div>
   );
@@ -109,7 +111,7 @@ export function Top10Badge({ rank }: { rank: number }) {
 
 export function NewBadge() {
   return (
-    <div className="m-1.5 flex items-center gap-1 rounded-sm bg-hot px-1.5 py-0.5 font-display text-xs font-black uppercase leading-none tracking-wide text-white shadow-[2px_2px_0_#000]">
+    <div className="m-1.5 flex items-center gap-1 rounded-sm bg-white/90 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wider text-black">
       New
     </div>
   );

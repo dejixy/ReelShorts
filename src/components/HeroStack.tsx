@@ -49,17 +49,17 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden bg-[#17154a] md:rounded-[28px]">
+      <div className="relative overflow-hidden bg-[#0b0f16] md:rounded-[28px]">
         {/* adire ground + the active series' colour bleeding in */}
         {s.poster && (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={s.slug} src={s.poster} alt="" className="animate-rise absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-3xl" />
         )}
-        <div className="absolute inset-0 bg-[#17154a]/80" />
-        <div className="adire absolute inset-0 opacity-[0.04]" />
+        <div className="absolute inset-0 bg-[#0b0f16]/85" />
+        <div className="adire absolute inset-0 opacity-[0.05]" />
         <div
           className="absolute inset-0 transition-[background] duration-700"
-          style={{ background: `linear-gradient(120deg, transparent 35%, ${s.palette[0]}cc 100%)` }}
+          style={{ background: `radial-gradient(ellipse at 78% 40%, ${s.palette[0]}99 0%, transparent 60%), linear-gradient(180deg, transparent 60%, #07090c 100%)` }}
         />
 
         <div className="relative grid items-center gap-6 px-5 pb-8 pt-7 md:grid-cols-[1.1fr_1fr] md:gap-4 md:px-14 md:py-14">
@@ -122,14 +122,14 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
           {/* Details */}
           <div key={s.slug} className="animate-rise text-center md:order-1 md:text-left">
             <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cream/70 md:justify-start">
-              <span className="animate-live h-2 w-2 rounded-full bg-hot" />
+              <span className="animate-live h-1.5 w-1.5 rounded-full bg-accent" />
               Tonight&apos;s pick
               {rank && <span className="text-accent">· #{rank} on The Chart</span>}
             </p>
-            <h1 className="mt-2 font-display text-5xl font-black uppercase leading-[0.85] tracking-tight md:text-8xl">
+            <h1 className="mt-3 font-display text-5xl font-black leading-[0.9] tracking-tight md:text-7xl">
               {s.title}
             </h1>
-            <blockquote className="mx-auto mt-3 max-w-md font-serif text-xl italic leading-snug text-accent md:mx-0 md:text-2xl">
+            <blockquote className="mx-auto mt-3 max-w-md font-serif text-xl italic leading-snug text-cream md:mx-0 md:text-2xl">
               {s.hook}
             </blockquote>
             <p className="mx-auto mt-3 hidden max-w-md text-sm text-cream/65 md:mx-0 md:block">{s.tagline}</p>

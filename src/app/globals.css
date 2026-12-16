@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 /*
-  ReelShorts identity
-  - Night indigo base taken from adire (Yoruba indigo resist-dyed cloth), not streaming black
-  - Danfo yellow for action, hibiscus red for anything live or new
-  - Cream text instead of pure white, so the site reads printed and warm
-  - Big Shoulders for headlines: tall, condensed, painted-signage energy
+  ReelShorts identity: cold, dark, dramatic
+  - Blue-black night base, never pure black, never warm
+  - Bone-white text, steel greys for secondary copy
+  - One dramatic accent: crimson, used sparingly for action and "new"
+  - Muted antique gold only for Originals and premium
+  - High-contrast serif headlines, like a film title card
 */
 :root {
-  --background: #0d0b1c;
-  --surface: #181530;
-  --foreground: #f6eddf;
-  --accent: #ffc42e;
-  --hot: #ff5a3c;
-  --indigo: #2d2b8f;
-  --gold: #e9b949;
+  --background: #07090c;
+  --surface: #0f131a;
+  --foreground: #e6e8ec;
+  --accent: #c8213d;
+  --hot: #e0405a;
+  --indigo: #1a2230;
+  --gold: #c2ab74;
 }
 
 @theme inline {
@@ -47,7 +48,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #111;
+  color: #fff;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -57,15 +58,13 @@ body {
   scrollbar-width: none;
 }
 
-/* Adire eleko inspired pattern: dotted circles on a loose grid */
+/* Cold film texture (kept under the old class names used across components) */
 .adire {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23ffffff' stroke-width='1.2'><circle cx='14' cy='14' r='9'/><circle cx='14' cy='14' r='3' fill='%23ffffff'/><circle cx='42' cy='42' r='9'/><circle cx='42' cy='42' r='3' fill='%23ffffff'/><path d='M42 6v10M37 11h10M14 34v10M9 39h10' stroke-linecap='round'/></svg>");
-  background-size: 56px 56px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .7  0 0 0 0 .8  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
 }
-/* Adire alabere inspired stitched lines */
 .adire-lines {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-dasharray='3 3'><path d='M0 6h24M0 18h24'/></svg>");
-  background-size: 24px 24px;
+  background: linear-gradient(90deg, transparent, rgba(200, 33, 61, 0.8), transparent);
 }
 
 /* Film grain for generated posters */

@@ -14,7 +14,7 @@ export function MyListGrid({ all }: { all: Series[] }) {
       <div className="mt-16 text-center">
         <p className="text-lg font-semibold">Nothing saved yet</p>
         <p className="mt-1 text-sm text-white/50">Tap + My List on any series to keep it here.</p>
-        <Link href="/browse" className="mt-6 inline-block rounded-full bg-accent px-6 py-3 font-bold text-[#141019]">
+        <Link href="/browse" className="mt-6 inline-block rounded-full bg-accent px-6 py-3 font-bold text-white">
           Find something to watch
         </Link>
       </div>
