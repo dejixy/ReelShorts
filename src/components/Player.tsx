@@ -283,7 +283,7 @@ export function Player({
               playsInline
               preload="auto"
               muted={muted}
-              poster={video.kind === "hls" ? video.poster : undefined}
+              poster={video.kind === "hls" || video.kind === "file" ? video.poster : undefined}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
