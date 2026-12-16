@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Familjen_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-// The two ReelShorts typefaces. See the type system notes in globals.css.
-const body = Familjen_Grotesk({ variable: "--font-body", subsets: ["latin"] });
-const display = Bodoni_Moda({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
+// The ReelShorts typeface: Archivo, one family. Headings use its expanded
+// width, text uses the normal width. See the type notes in globals.css.
+const archivo = Archivo({ variable: "--font-body", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
@@ -31,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} h-full antialiased`}
+      className={`${archivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader />

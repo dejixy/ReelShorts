@@ -390,7 +390,7 @@ export function Player({
                 {episode.cliffhanger && (
                   <>
                     <p className="t-label text-cream/50">Episode {episode.number} ended on</p>
-                    <p className="t-hook max-w-xs text-2xl text-cream">{episode.cliffhanger}</p>
+                    <p className="t-hook max-w-xs text-xl font-medium text-cream">{episode.cliffhanger}</p>
                     <div className="my-2 h-px w-16 bg-cream/20" />
                   </>
                 )}

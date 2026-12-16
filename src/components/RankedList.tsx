@@ -51,17 +51,17 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
         kicker={q ? "Search" : "Ranked by views"}
       />
       {list.length === 0 && <p className="mt-6 text-cream/50">Nothing matches that yet. Try a genre like revenge or billionaire.</p>}
-      <ol className="mt-4 grid gap-x-8 gap-y-5 lg:grid-cols-2">
+      <ol className="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-2">
         {list.map((s, i) => (
           <li key={s.slug}>
             <Link href={`/series/${s.slug}`} className="group flex gap-4">
               <Poster series={s} size="sm" className="w-24 shrink-0 md:w-28" />
               <div className="min-w-0 py-1">
-                <h3 className="t-display flex items-baseline gap-2 text-lg md:text-xl">
-                  <span className="t-display text-3xl tabular-nums text-accent">{i + 1}</span>
+                <h3 className="flex items-baseline gap-3 text-base font-semibold md:text-lg">
+                  <span className="t-display text-2xl tabular-nums text-accent">{i + 1}</span>
                   <span className="line-clamp-2 group-hover:underline">{s.title}</span>
                 </h3>
-                <p className="t-hook mt-1 line-clamp-2 text-[15px] text-cream/65">{s.hook}</p>
+                <p className="t-hook mt-1.5 line-clamp-1 text-sm text-cream/55">{s.hook}</p>
                 <div className="mt-2 flex items-center gap-3 text-xs text-cream/50">
                   <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)}</span>
                   <span className="flex items-center gap-1"><ListIcon className="h-3.5 w-3.5" /> {s.episodes.length} eps</span>
@@ -69,9 +69,6 @@ export function RankedList({ items, heading }: { items: Series[]; heading: strin
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {s.genres.slice(0, 2).map((g) => (
                     <span key={g} className="tag">{g}</span>
-                  ))}
-                  {s.tags.slice(0, 1).map((t) => (
-                    <span key={t} className="px-1 py-0.5 text-[11px] text-cream/45">#{t}</span>
                   ))}
                 </div>
               </div>

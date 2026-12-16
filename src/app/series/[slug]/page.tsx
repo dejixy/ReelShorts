@@ -41,7 +41,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
             <div className="text-center md:text-left">
               {s.original && <p className="t-label text-gold">ReelShorts Original</p>}
               <h1 className="t-display mt-3 text-5xl md:text-6xl">{s.title}</h1>
-              <blockquote className="t-hook mt-4 text-xl text-cream md:text-2xl">{s.hook}</blockquote>
+              <blockquote className="t-hook mt-4 text-lg text-cream/80 md:text-xl">{s.hook}</blockquote>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-cream/60 md:justify-start">
                 {rank && <span className="font-bold text-accent">#{rank} on The Chart</span>}
                 <span className="flex items-center gap-1"><EyeIcon /> {formatViews(s.views)} views</span>
@@ -57,9 +57,6 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
                 {s.genres.map((g) => (
                   <span key={g} className="tag">{g}</span>
                 ))}
-                {s.tags.map((t) => (
-                  <span key={t} className="px-1 py-0.5 text-xs text-cream/45">#{t}</span>
-                ))}
               </div>
             </div>
           </div>
@@ -68,12 +65,12 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
 
       <section className="mx-auto mt-10 max-w-4xl px-4 md:px-8">
         <div className="mb-4">
-          <Heading title="Episodes" kicker={`${freeCount} free · locked ones unlock soon`} />
+          <Heading title="Episodes" kicker={`${freeCount} free`} />
         </div>
         <EpisodeList slug={s.slug} episodes={s.episodes.map(({ number, title, synopsis, durationSec, free }) => ({ number, title, synopsis, durationSec, free }))} />
       </section>
 
-      <ScrollRow title="If you liked this" kicker="Same energy, different drama">
+      <ScrollRow title="If you liked this" kicker="Similar">
         {similar(s).map((o) => <SeriesCard key={o.slug} series={o} />)}
       </ScrollRow>
     </main>

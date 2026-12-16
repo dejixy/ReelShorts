@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div>
           <Logo size="lg" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/55">
-            Drama that fits between stops. Every episode under 90 seconds, every ending a reason to stay.
+            Short drama. Every episode under 90 seconds.
           </p>
         </div>
         <div>

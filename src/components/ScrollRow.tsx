@@ -28,7 +28,7 @@ export function ScrollRow({
       <div className="relative mx-auto max-w-7xl">
         <div
           ref={ref}
-          className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 pt-3 md:scroll-px-8 md:gap-5 md:px-8 md:[mask-image:linear-gradient(to_right,black_94%,transparent)]"
+          className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 pt-5 md:scroll-px-8 md:gap-5 md:px-8 md:[mask-image:linear-gradient(to_right,black_94%,transparent)]"
         >
           {children}
         </div>

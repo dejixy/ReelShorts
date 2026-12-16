@@ -13,7 +13,7 @@ export const NAV = [
   { href: "/my-list", label: "Saved" },
 ];
 
-// Wordmark: "Reel" in heavy Bodoni, "Shorts" in light Bodoni, closed by a crimson full stop.
+// Wordmark: "Reel" heavy, "Shorts" light, both in Archivo expanded, closed by a crimson full stop.
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   const text = size === "lg" ? "text-4xl" : "text-[1.65rem]";
   return (

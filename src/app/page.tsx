@@ -31,28 +31,28 @@ export default function Home() {
 
       <ContinueWatching all={getAllSeries()} />
 
-      <ScrollRow title="Everybody's watching" kicker="The series everyone's talking about" moreHref="/browse">
+      <ScrollRow title="Everybody's watching" kicker="Trending" moreHref="/browse">
         {trending().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
       <HookRow items={[...trending(), ...recommended()].filter((s, i, a) => a.indexOf(s) === i).slice(0, 6)} />
 
       <section className="mx-auto mt-14 max-w-7xl px-4 md:px-8">
-        <Heading title="The Chart" kicker="Today's most watched, and who's climbing" href="/chart" linkLabel="Full chart" />
+        <Heading title="The Chart" kicker="Top 10 today" href="/chart" linkLabel="Full chart" />
         <div className="mt-3">
           <TheChart items={top10().slice(0, 6)} compact />
         </div>
       </section>
 
-      <ScrollRow title="Fresh drops" kicker="New this week" moreHref="/browse">
+      <ScrollRow title="Fresh drops" kicker="New" moreHref="/browse">
         {newReleases().map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="They had it coming" kicker="Revenge, served in 90 seconds" moreHref="/browse/revenge">
+      <ScrollRow title="They had it coming" kicker="Revenge" moreHref="/browse/revenge">
         {byGenre("Revenge").map((s) => <SeriesCard key={s.slug} series={s} />)}
       </ScrollRow>
 
-      <ScrollRow title="After dark" kicker="Wolves, vampires, dragons and hunters" moreHref="/browse/fantasy">
+      <ScrollRow title="After dark" kicker="Paranormal & fantasy" moreHref="/browse/fantasy">
         {[...byGenre("Werewolf & Vampire"), ...byGenre("Fantasy")]
           .filter((s, i, a) => a.indexOf(s) === i)
           .map((s) => <SeriesCard key={s.slug} series={s} />)}

@@ -8,10 +8,12 @@
   - Muted antique gold only for Originals and premium
   - High-contrast serif headlines, like a film title card
 
-  Type system (the whole site uses only these):
-  - t-display  Bodoni Moda, title case. Titles, headings, poster titles, numbers.
-  - t-hook     Bodoni Moda regular, upright. Hooks, quotes and cliffhangers, always in quotes.
-  No italics anywhere.
+  Type system: one family, Archivo. No italics, no serifs.
+  - t-display  Archivo expanded (wdth 112), semibold. Titles, headings, numbers.
+  - t-hook     Archivo regular. Hooks and cliffhangers, always in quotes.
+  - t-label    Archivo 11px caps, wide tracking. Short kickers only (1-3 words).
+  - body       Archivo regular, sentence case.
+  Copy rule: one line of story per card at most. Rows show title + meta only.
   - t-label    Familjen Grotesk, 11px caps, wide tracking. Kickers and section labels.
   - body       Familjen Grotesk, sentence case. Everything else.
 
@@ -41,7 +43,7 @@
   --color-indigo: var(--indigo);
   --color-gold: var(--gold);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-display: var(--font-body);
 }
 
 @theme {
@@ -49,18 +51,17 @@
 }
 
 @utility t-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 600;
+  font-variation-settings: "wdth" 112;
   letter-spacing: -0.015em;
-  line-height: 0.98;
+  line-height: 1.08;
   text-wrap: balance;
 }
 @utility t-hook {
-  font-family: var(--font-display), Georgia, serif;
-  font-style: normal;
+  font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.32;
+  line-height: 1.45;
 }
 @utility t-label {
   font-family: var(--font-body), system-ui, sans-serif;

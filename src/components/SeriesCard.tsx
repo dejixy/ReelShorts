@@ -7,7 +7,7 @@ import { EyeIcon, PlayIcon } from "./icons";
 export function SeriesCard({
   series,
   width = "w-[38vw] max-w-[180px] md:w-[200px] md:max-w-none",
-  showHook = true,
+  showHook = false,
 }: {
   series: Series;
   width?: string;
@@ -27,11 +27,11 @@ export function SeriesCard({
           <PlayIcon className="h-3 w-3" /> Ep 1
         </span>
       </div>
-      <h3 className="t-display mt-2.5 line-clamp-1 text-[17px] leading-tight">{series.title}</h3>
+      <h3 className="mt-3 line-clamp-1 text-[15px] font-semibold leading-tight">{series.title}</h3>
       {showHook && (
-        <p className="t-hook mt-0.5 line-clamp-2 text-[13px] text-cream/60">{series.hook}</p>
+        <p className="t-hook mt-1 line-clamp-2 text-[13px] text-cream/55">{series.hook}</p>
       )}
-      <p className="mt-1 flex items-center gap-1 text-[11px] text-cream/40">
+      <p className="mt-1.5 flex items-center gap-1 text-xs text-cream/40">
         <EyeIcon className="h-3 w-3" /> {formatViews(series.views)} · {series.episodes.length} eps
       </p>
     </Link>
