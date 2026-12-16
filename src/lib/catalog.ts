@@ -9,7 +9,8 @@ export type VideoSource =
   // Cloudflare Stream video id (adaptive HLS; paid, no free tier)
   | { kind: "stream"; uid: string }
   // Any direct MP4/HLS URL, e.g. a public Cloudflare R2 object or /videos/... in /public
-  | { kind: "url"; src: string; poster?: string }
+  // `mobileSrc` is an optional lighter encode (e.g. 720p) that phones play instead
+  | { kind: "url"; src: string; mobileSrc?: string; poster?: string }
   // No video yet: the player shows a timed placeholder so the flow can be tested
   | { kind: "placeholder" };
 
@@ -296,6 +297,8 @@ const series: Series[] = [
         video: {
           kind: "url",
           src: "/videos/reborn-to-ruin-him/ep1.mp4",
+          // 720p ~1.8 Mbps (9 MB): starts faster and decodes lighter on phones
+          mobileSrc: "/videos/reborn-to-ruin-him/ep1-720.mp4",
           poster: "/videos/reborn-to-ruin-him/ep1-poster.jpg",
         },
       },

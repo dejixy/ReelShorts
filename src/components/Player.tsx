@@ -116,7 +116,9 @@ export function Player({
         destroy = () => hls.destroy();
       });
     } else {
-      el.src = video.src;
+      // Phones get the lighter encode when there is one
+      const phone = window.matchMedia("(max-width: 767px)").matches;
+      el.src = video.kind === "file" && phone && video.mobileSrc ? video.mobileSrc : video.src;
     }
     return () => {
       cancelled = true;

@@ -56,7 +56,7 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-30 border-b transition-colors ${
-        scrolled ? "border-white/5 bg-background/92 backdrop-blur-md" : "border-transparent bg-background"
+        scrolled ? "border-white/5 bg-background/95 md:bg-background/92 md:backdrop-blur-md" : "border-transparent bg-background"
       }`}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-8 px-4 pt-[env(safe-area-inset-top)] md:h-16 md:px-8">
