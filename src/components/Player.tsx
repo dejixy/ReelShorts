@@ -301,7 +301,7 @@ export function Player({
             <ChevronLeft />
           </Link>
           <div className="min-w-0">
-            <div className="truncate text-sm font-bold">{seriesTitle}</div>
+            <div className="truncate font-display text-lg font-black uppercase leading-none">{seriesTitle}</div>
             <div className="text-xs text-white/60">
               Episode {episode.number} of {totalEpisodes}
             </div>
@@ -371,8 +371,12 @@ export function Player({
             <p className="mt-2 text-xs text-white/40">Swipe up for Episode {next.number}</p>
           )}
           <div className="mt-3 h-6 cursor-pointer py-2" onClick={seek} role="slider" aria-label="Seek" aria-valuenow={Math.round(pct)}>
-            <div className="h-1 overflow-hidden rounded-full bg-white/20">
-              <div className="h-full bg-accent transition-[width] duration-200" style={{ width: `${pct}%` }} />
+            <div className="relative h-1.5 rounded-full bg-white/20">
+              <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${pct}%` }} />
+              <div
+                className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(0,0,0,0.4)] transition-[left] duration-200"
+                style={{ left: `${pct}%` }}
+              />
             </div>
           </div>
         </div>

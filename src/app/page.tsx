@@ -24,7 +24,7 @@ export default function Home() {
   const ranks = Object.fromEntries(hero.map((s) => [s.slug, rankOf(s.slug)]));
 
   return (
-    <main className="pb-32 md:pb-20">
+    <main className="pb-6">
       <HeroStack items={hero} ranks={ranks} />
 
       <div className="mt-6">

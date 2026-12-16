@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Ticker } from "@/components/Ticker";
 import { newReleases, top10 } from "@/lib/catalog";
 import { BottomNav } from "@/components/BottomNav";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 // UI text and headlines
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <Ticker items={tickerItems()} />
         <div className="flex-1">{children}</div>
+        <SiteFooter />
         <BottomNav />
       </body>
     </html>

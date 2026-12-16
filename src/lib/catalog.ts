@@ -45,6 +45,8 @@ export type Series = {
   font: TitleFont;
   // Optional real poster image (9:16), e.g. /posters/bride-price.jpg
   poster?: string;
+  // CSS object-position for the photo, e.g. "50% 20%" to keep faces in frame
+  posterFocus?: string;
   views: number;
   releasedAt: string; // ISO date, drives "New Releases"
   original?: boolean; // ReelShorts Original

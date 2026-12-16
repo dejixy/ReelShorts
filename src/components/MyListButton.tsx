@@ -21,11 +21,12 @@ export function MyListButton({
     toggleMyList(slug);
   };
   const Icon = inList ? CheckIcon : PlusIcon;
+  const iconEl = <Icon key={String(inList)} className={`${variant === "icon" ? "h-6 w-6" : "h-5 w-5"} ${inList ? "animate-pop text-accent" : ""}`} />;
 
   if (variant === "icon") {
     return (
       <button onClick={onClick} aria-label={inList ? "Remove from My List" : "Add to My List"} className={className}>
-        <Icon className="h-6 w-6" />
+        {iconEl}
         <span className="text-[10px] font-semibold">{inList ? "Saved" : "Save"}</span>
       </button>
     );
@@ -35,7 +36,7 @@ export function MyListButton({
       onClick={onClick}
       className={`flex items-center justify-center gap-2 rounded-full border-2 border-cream/25 px-5 py-3 font-bold transition hover:border-cream/60 ${className}`}
     >
-      <Icon className="h-5 w-5" />
+      {iconEl}
       {inList ? "Saved" : "Save"}
     </button>
   );

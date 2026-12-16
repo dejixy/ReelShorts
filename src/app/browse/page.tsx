@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Browse" };
 export default function BrowsePage() {
   const ranked = [...getAllSeries()].sort((a, b) => b.views - a.views);
   return (
-    <main className="pb-32 pt-4 md:pb-20">
+    <main className="pb-6 pt-4">
       <Suspense>
         <SearchBox />
       </Suspense>

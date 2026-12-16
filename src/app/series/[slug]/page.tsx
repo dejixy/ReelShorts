@@ -4,7 +4,7 @@ import { formatViews, getAllSeries, getSeries, rankOf, similar } from "@/lib/cat
 import { Poster } from "@/components/Poster";
 import { PlayButton } from "@/components/PlayButton";
 import { MyListButton } from "@/components/MyListButton";
-import { EpisodeGrid } from "@/components/EpisodeGrid";
+import { EpisodeList } from "@/components/EpisodeList";
 import { ScrollRow } from "@/components/ScrollRow";
 import { SeriesCard } from "@/components/SeriesCard";
 import { EyeIcon } from "@/components/icons";
@@ -29,7 +29,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const freeCount = s.episodes.filter((e) => e.free).length;
 
   return (
-    <main className="pb-32 md:pb-20">
+    <main className="pb-6">
       <section className="relative mx-auto max-w-6xl md:px-8 md:pt-6">
         <div className="relative overflow-hidden bg-[#17154a] md:rounded-[28px]">
           <div className="adire absolute inset-0 opacity-[0.04]" />
@@ -65,12 +65,12 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
         </div>
       </section>
 
-      <section className="mx-auto mt-10 max-w-6xl px-4 md:px-8">
+      <section className="mx-auto mt-10 max-w-4xl px-4 md:px-8">
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="font-display text-[1.7rem] font-black uppercase leading-none md:text-4xl">Episodes</h2>
           <span className="text-xs text-cream/50">{freeCount} free · locked ones unlock soon</span>
         </div>
-        <EpisodeGrid slug={s.slug} episodes={s.episodes.map(({ number, title, free }) => ({ number, title, free }))} />
+        <EpisodeList slug={s.slug} episodes={s.episodes.map(({ number, title, synopsis, durationSec, free }) => ({ number, title, synopsis, durationSec, free }))} />
       </section>
 
       <ScrollRow title="If you liked this" kicker="Same energy, different drama">

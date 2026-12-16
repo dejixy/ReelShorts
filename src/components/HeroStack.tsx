@@ -51,6 +51,10 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
     >
       <div className="relative overflow-hidden bg-[#17154a] md:rounded-[28px]">
         {/* adire ground + the active series' colour bleeding in */}
+        {s.poster && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={s.slug} src={s.poster} alt="" className="animate-rise absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl" />
+        )}
         <div className="adire absolute inset-0 opacity-[0.04]" />
         <div
           className="absolute inset-0 transition-[background] duration-700"
@@ -115,7 +119,7 @@ export function HeroStack({ items, ranks }: { items: Series[]; ranks: Record<str
           </div>
 
           {/* Details */}
-          <div className="text-center md:order-1 md:text-left">
+          <div key={s.slug} className="animate-rise text-center md:order-1 md:text-left">
             <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cream/70 md:justify-start">
               <span className="animate-live h-2 w-2 rounded-full bg-hot" />
               Tonight&apos;s pick

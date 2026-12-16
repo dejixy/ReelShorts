@@ -38,8 +38,20 @@ export function Poster({
       style={{ background: `linear-gradient(165deg, ${a} 0%, #0a0a0a 62%, ${b}55 120%), #0a0a0a` }}
     >
       {series.poster ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={series.poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <>
+          {/* Photo key art, graded toward the series colour so the row stays coherent */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={series.poster}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+            style={{ objectPosition: series.posterFocus ?? "center" }}
+          />
+          <div className="absolute inset-0 mix-blend-color opacity-25" style={{ background: a }} />
+          <div className="grain absolute inset-0 opacity-30" />
+          <div className="absolute inset-[6px] rounded-[3px] border border-cream/20" />
+        </>
       ) : (
         <>
           {/* key light */}
@@ -68,7 +80,7 @@ export function Poster({
         </div>
       )}
 
-      {!series.poster && !bare && (
+      {!bare && (
         <div className="absolute inset-x-0 bottom-0 p-3 text-center">
           <div
             className={`${fontClass[series.font]} break-words leading-[0.95] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]`}
