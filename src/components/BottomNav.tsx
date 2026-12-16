@@ -47,7 +47,7 @@ export function BottomNav() {
   };
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/95 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/95 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
       <div className="relative flex items-start">
         {LEFT.map(item)}
         <div className="flex flex-1 justify-center">

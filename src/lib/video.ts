@@ -6,7 +6,7 @@ const STREAM_CUSTOMER = process.env.NEXT_PUBLIC_CF_STREAM_CUSTOMER_CODE;
 
 export type ResolvedVideo =
   | { kind: "hls"; src: string; poster?: string }
-  | { kind: "file"; src: string; poster?: string }
+  | { kind: "file"; src: string; mobileSrc?: string; poster?: string }
   | { kind: "placeholder" };
 
 export function resolveVideo(v: VideoSource): ResolvedVideo {
@@ -23,7 +23,7 @@ export function resolveVideo(v: VideoSource): ResolvedVideo {
     case "url":
       return v.src.endsWith(".m3u8")
         ? { kind: "hls", src: v.src, poster: v.poster }
-        : { kind: "file", src: v.src, poster: v.poster };
+        : { kind: "file", src: v.src, mobileSrc: v.mobileSrc, poster: v.poster };
     default:
       return { kind: "placeholder" };
   }
